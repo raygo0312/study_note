@@ -1,0 +1,13 @@
+---
+layout: ../../../layouts/BaseLayout.astro
+title: 情報技術の基礎
+breadcrumbs:
+  - href: /index.html
+    label: ホーム
+  - href: /programming.html
+    label: 情報技術
+---
+
+計算機，ネットワーク，データベース，情報セキュリティなど，情報技術の土台となる仕組みを整理する．IPAの情報処理技術者試験で扱うような知識も，仕組みの理解と具体的な問題を結び付けながら学ぶ．
+
+記事は準備中．

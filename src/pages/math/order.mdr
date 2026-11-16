@@ -9,11 +9,21 @@ breadcrumbs:
 ---
 ## 順序集合
 
+### 前順序
+
+:::section.definition 前順序
+  集合$A$上の関係$<=$が*前順序*であるとは，任意の$x,y,z in A$について，反射律と推移律を満たすことをいう．
+
+  $ x <= x, quad x <= y and y <= z arrow.r x <= z $
+
+  このとき，組$(A, <=)$を*前順序集合*という．
+:::
+
 ### 順序
 
 *順序*\[*半順序*，*広義順序*\]とは*反射律*，*反対称律*，*推移律*を満たす関係のことである．
 
-:::section.def
+:::section.definition
   #### 順序
 
   - $<=$: $A$上の関係
@@ -31,7 +41,7 @@ breadcrumbs:
 
 狭義順序は定義より次のように変形できる． $ x < y & arrow.l.r x <= y and x != y,\ x < y or x=y & arrow.l.r x <= y and x != y or x = y,\ & arrow.l.r (x <= y or x = y) and (x != y or x = y)\ & arrow.l.r x <= y. $ 狭義順序は次の性質を満たす．
 
-:::section.thm
+:::section.theorem
   #### 狭義順序の性質
 
   #### 非反射律
@@ -140,7 +150,7 @@ breadcrumbs:
 
 ### 全順序
 
-:::section.def
+:::section.definition
   #### 全順序
 
   - $(A, <=)$: 順序集合
@@ -152,7 +162,7 @@ breadcrumbs:
 
 順序集合の元の性質を調べたい．そこで順序について性質の定義をする．
 
-:::section.def
+:::section.definition
   #### 最大元
 
   - $(A, <=)$: 順序集合
@@ -223,7 +233,7 @@ breadcrumbs:
 
 順序の構造をもつ集合同士の関係を知りたい．そこで同型という概念を定義する．この概念は様々な代数的構造をもつ集合に対して使える．
 
-:::section.def
+:::section.definition
   #### 代数的構造
 
   - 関係・算術のことを*演算*という
@@ -242,7 +252,7 @@ breadcrumbs:
 
 順序についても同様に定義する．
 
-:::section.def
+:::section.definition
   #### 単調
 
   - $(A, <=_A), (B, <=_B)$: 順序集合
@@ -274,14 +284,14 @@ breadcrumbs:
 
 ## 整列集合
 
-:::section.def
+:::section.definition
   #### 整列集合
 
   - $(A, <=)$: 全順序集合
 
   「$(A, <=)$が整列集合」とは， $ forall B subset A, B != emptyset arrow.r exists min B . $
 
-  :::section.thm
+  :::section.theorem
     #### 整列集合の全順序性
 
     - $(A, <=)$: 順序集合
@@ -320,7 +330,7 @@ breadcrumbs:
 
   ### 直前・直後
 
-  :::section.def
+  :::section.definition
     #### 直後
 
     - $(A, <=)$: 順序集合
@@ -336,7 +346,7 @@ breadcrumbs:
     「直前$a^-$」とは， $ a^- := max {x in A mid(|) x < a} . $
   :::
 
-  :::section.thm
+  :::section.theorem
     #### 直後の性質
 
     - $(A, <=)$: 整列集合
@@ -353,7 +363,7 @@ breadcrumbs:
 
   ### 切片
 
-  :::section.def
+  :::section.definition
     #### 切片
 
     - $(A, <=)$: 順序集合
@@ -362,7 +372,7 @@ breadcrumbs:
     「切片$A[a]$」とは， $ A[a] := {x in A mid(|) x < a} $
   :::
 
-  :::section.thm
+  :::section.theorem
     #### 切片の性質
 
     - $(A, <=)$: 整列集合
@@ -388,7 +398,7 @@ breadcrumbs:
     :::
   :::
 
-  :::section.thm
+  :::section.theorem
     整列集合$A$から$A$への狭義順序準同型写像$f$，任意の$x$，$x <= f(x)$が成り立つ．
 
     :::details
@@ -438,7 +448,7 @@ breadcrumbs:
     :::
   :::
 
-  :::section.thm
+  :::section.theorem
     #### 整列集合の比較定理
 
     整列集合$A, A'$，次のうちどれか1つのみを満たす．
@@ -460,7 +470,7 @@ breadcrumbs:
 
   ## 順序数
 
-  :::section.def
+  :::section.definition
     #### 推移的
 
     $a$が推移的とは， $ & forall x y, x in a and y in x arrow.r y in a\ & arrow.l.r union.big a subset a. $
@@ -479,7 +489,7 @@ breadcrumbs:
     :::
   :::
 
-  :::section.thm
+  :::section.theorem
     順序数$alpha$，$alpha$の元は順序数である．
 
     :::details
@@ -529,7 +539,7 @@ breadcrumbs:
     :::
   :::
 
-  :::section.thm
+  :::section.theorem
     #### 順序数の比較定理
 
     順序数$alpha, beta$，$alpha = beta$，$alpha in beta$，$beta in alpha$のどれかひとつが成り立つ．
@@ -545,7 +555,7 @@ breadcrumbs:
 
   $x$が順序数であることを$On(x)$と表す．このとき，順序数の集合を$On={x mid(|) On(x)}$と表すことができるが，これはZFC公理系上では集合ではない．これを*クラス*ということにする．
 
-  :::section.def
+  :::section.definition
     #### クラス
 
     集合$x$，論理式$F(x)$， $ {x mid(|) F(x)} $ をクラスという．このクラスを$F$と表し，クラスの帰属関係を， $ x cin F :arrow.l.r.double.long F(x) . $ と表す．その他，集合で定義した記号をクラスに拡張したものを上にclassと記して表す．集合でないクラスを真のクラスという．
@@ -555,7 +565,7 @@ breadcrumbs:
     $ Universe :arrow.l.r.double.long {x mid(|) top} $
   :::
 
-  :::section.thm
+  :::section.theorem
     $On$は集合でない．
 
     :::details
@@ -573,7 +583,7 @@ breadcrumbs:
     :::
   :::
 
-  :::section.thm
+  :::section.theorem
     任意の整列集合はただ一つの順序数に順序同型である．
 
     :::details

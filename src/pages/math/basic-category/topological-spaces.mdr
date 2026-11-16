@@ -1,0 +1,31 @@
+---
+layout: ../../../layouts/BaseLayout.astro
+title: 補足：位相空間
+breadcrumbs:
+  - href: /index.html
+    label: ホーム
+  - href: /math.html
+    label: 数学
+  - href: /math/basic-category.html
+    label: ベーシック圏論
+---
+
+## 位相空間
+
+:::section.definition 位相と位相空間
+  [集合]$X$の部分集合の集まり$cal(T)$が$X$上の*位相*であるとは，次を満たすことをいう．
+
+  - $emptyset in cal(T)$かつ$X in cal(T)$．
+  - $cal(T)$に属する集合を任意個集めたとき，その和集合は$cal(T)$に属する．
+  - $cal(T)$に属する集合を有限個集めたとき，その共通部分は$cal(T)$に属する．
+
+  組$(X,cal(T))$を*位相空間*といい，$cal(T)$の要素を開集合という．
+:::
+
+## 連続写像
+
+:::section.definition 連続写像と同相写像
+  位相空間$(X,cal(T)_X)$，$(Y,cal(T)_Y)$の間の[写像]$f:X -> Y$が*連続写像*であるとは，任意の開集合$V in cal(T)_Y$について，逆像$f^(-1)(V)$が$cal(T)_X$に属することをいう．
+
+  全単射$f:X -> Y$とその逆写像$f^(-1):Y -> X$がともに連続であるとき，$f$を*同相写像*という．
+:::

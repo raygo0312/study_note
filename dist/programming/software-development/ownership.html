@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="ja" data-section="programming"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>学問の鎖｜所有権とスマートポインタ</title><link rel="icon" type="image/png" href="../../favicon/icon.png"><link rel="stylesheet" href="../../css/main.css"><script>
+        window.MathJax = {
+          loader: {
+            load: ["[tex]/physics", "[XyJax]/xypic.js", "[tex]/bussproofs"],
+            paths: { XyJax: "https://cdn.jsdelivr.net/gh/sonoisa/XyJax-v3@3.0.1/build/" }
+          },
+          startup: {
+            typeset: false,
+            pageReady: () => MathJax.startup.defaultPageReady().then(() => MathJax.typesetPromise())
+          },
+          tex: {
+            tags: "ams",
+            packages: {
+              "[+]": ["physics", "xypic", "bussproofs"]
+            },
+            macros: {
+              Ab: "\\mathbf{Ab}",
+              CAT: "\\mathbf{CAT}",
+              CRing: "\\mathbf{CRing}",
+              Grp: "\\mathbf{Grp}",
+              Hom: "\\operatorname{Hom}",
+              Mon: "\\mathbf{Mon}",
+              Ring: "\\mathbf{Ring}",
+              Set: "\\mathbf{Set}",
+              Top: "\\mathbf{Top}",
+              Vect: "\\mathbf{Vect}",
+              abs: ["\\left|#1\\right|", 1],
+              coloneq: [":="],
+              compose: ["\\circ"],
+              entail: ["\\vDash"],
+              ob: "\\mathrm{ob}",
+              prove: ["\\vdash"],
+              xor: ["\\veebar"]
+            }
+          },
+          chtml: {
+            scale: 1,
+            mtextInheritFont: true
+          }
+        };
+      </script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head> <body> <header> <div class="header-main"> <div class="header-title"> <img src="../../favicon/title.svg" alt="学問の鎖のロゴ" id="logo"> <h1>所有権とスマートポインタ</h1> </div> </div> <div class="header-sticky-bar"> <nav aria-label="パンくず">  <a href="../../index.html">ホーム</a> /  <a href="../../programming.html">情報技術</a> /  <a href="../software-development.html">ソフトウェア開発</a> /  </nav>  <input type="checkbox" id="header-menu-toggle" class="header-menu-toggle"> <label for="header-menu-toggle" class="header-menu-btn" aria-label="メニューを開く"> <span></span><span></span><span></span> </label>  </div> <div class="header-tools" aria-label="ページツール"> <details name="page-tools"> <summary>目次</summary> <nav class="header-details-content" aria-label="目次"> <ul> <li> <a href="#二つの変数が所有するとき" class="tocLink">二つの変数が所有するとき</a> <ul><li> <a href="#所有者の数をどう管理するか" class="tocLink">所有者の数をどう管理するか</a>  </li></ul> </li><li> <a href="#一人だけが所有する場合" class="tocLink">一人だけが所有する場合</a>  </li><li> <a href="#生きている間だけ所有権を得る" class="tocLink">生きている間だけ所有権を得る</a>  </li> </ul> </nav> </details> <details name="page-tools"> <summary>定義される用語</summary> <nav class="header-details-content" aria-label="用語"> <a href="#define0" class="tocLink">生存期間</a>  <a href="#define1" class="tocLink">所有権</a>  <a href="#define2" class="tocLink">RAII</a>  <a href="#define3" class="tocLink">参照カウント</a>  <a href="#define4" class="tocLink">スマートポインタ</a>  </nav> </details> <details name="page-tools"> <summary>設定</summary> <div class="header-details-content"> <label class="chat-toggle-label"> <input type="checkbox" data-chat-toggle checked>
+会話を表示
+</label> </div> </details> </div> <div class="reading-progress" aria-hidden="true"></div> </header> <main>  <p>所有権を考えるときは，何が対象を生かし，その条件がいつ失われるかを追う．C++ のコードで操作を一つずつ追い，Rust で同じ操作を書くと何が変わるかを比べる．</p> <h2 id="二つの変数が所有するとき">二つの変数が所有するとき</h2> <p>C++ の <code>reset()</code> は呼び出したスマートポインタを空にする．次のコードで <code>42</code> を保持する対象は，①と②のどちらで破棄されるだろうか．</p> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#C678DD">#include</span><span style="color:#98C379"> &#x3C;memory></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C678DD">int</span><span style="color:#61AFEF"> main</span><span style="color:#ABB2BF">() &#123;</span></span>
+<span class="line"><span style="color:#C678DD">    auto</span><span style="color:#ABB2BF"> a </span><span style="color:#C678DD">=</span><span style="color:#ABB2BF"> std::</span><span style="color:#61AFEF">make_shared</span><span style="color:#ABB2BF">&#x3C;</span><span style="color:#C678DD">int</span><span style="color:#ABB2BF">>(</span><span style="color:#D19A66">42</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#C678DD">    auto</span><span style="color:#ABB2BF"> b </span><span style="color:#C678DD">=</span><span style="color:#ABB2BF"> a;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E5C07B">    a</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">reset</span><span style="color:#ABB2BF">();</span><span style="color:#7F848E;font-style:italic">  // ①</span></span>
+<span class="line"><span style="color:#E5C07B">    b</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">reset</span><span style="color:#ABB2BF">();</span><span style="color:#7F848E;font-style:italic">  // ②</span></span>
+<span class="line"><span style="color:#ABB2BF">&#125;</span></span></code></pre> <p>Rust では <code>Rc::clone(&amp;a)</code> で所有者を増やせる．<code>drop()</code> に値を渡すと，その値が消費され，破棄される．次のコードでも <code>a</code>，<code>b</code> の順に所有権を手放す．</p> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="rust"><code><span class="line"><span style="color:#C678DD">use</span><span style="color:#E5C07B"> std</span><span style="color:#ABB2BF">::</span><span style="color:#E5C07B">rc</span><span style="color:#ABB2BF">::</span><span style="color:#E5C07B">Rc</span><span style="color:#ABB2BF">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C678DD">fn</span><span style="color:#61AFEF"> main</span><span style="color:#ABB2BF">() &#123;</span></span>
+<span class="line"><span style="color:#C678DD">    let</span><span style="color:#E06C75"> a</span><span style="color:#56B6C2"> =</span><span style="color:#E5C07B"> Rc</span><span style="color:#ABB2BF">::</span><span style="color:#61AFEF">new</span><span style="color:#ABB2BF">(</span><span style="color:#D19A66">42</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#C678DD">    let</span><span style="color:#E06C75"> b</span><span style="color:#56B6C2"> =</span><span style="color:#E5C07B"> Rc</span><span style="color:#ABB2BF">::</span><span style="color:#61AFEF">clone</span><span style="color:#ABB2BF">(&#x26;</span><span style="color:#E06C75">a</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#61AFEF">    drop</span><span style="color:#ABB2BF">(</span><span style="color:#E06C75">a</span><span style="color:#ABB2BF">);  </span><span style="color:#7F848E;font-style:italic">// ①</span></span>
+<span class="line"><span style="color:#61AFEF">    drop</span><span style="color:#ABB2BF">(</span><span style="color:#E06C75">b</span><span style="color:#ABB2BF">);  </span><span style="color:#7F848E;font-style:italic">// ②</span></span>
+<span class="line"><span style="color:#ABB2BF">&#125;</span></span></code></pre> <div class="me"> <p> ①で消えるなら、②までの間に <code>b</code> を使ったらまずくない？</p> </div> <div class="you"> <p> ①の直後で止めてみよう。まだ <code>b</code> が持っているものは何だろう？</p> </div> <p>オブジェクトが作られてから破棄されるまでの期間を，ここではそのオブジェクトの<dfn id="define0">生存期間</dfn>という．この例での<dfn id="define1">所有権</dfn>とは，オブジェクトを生存させ，手放すときに破棄の要否を決める責任を指す．C++ の <code>std::shared_ptr</code> をコピーしたときも，Rust で <code>Rc::clone(&amp;a)</code> を呼んだときも，<code>a</code> と <code>b</code> は同じ対象を所有する．</p> <p><code>x</code> を <code>42</code> を保持するオブジェクトとし，所有者から <code>x</code> へ矢印を引く．この例では，矢印が最後の一本まで消えた時点で <code>x</code> が破棄される．</p> <pre><code class="language-text">b の初期化直後         ①の直後       ②の直後
+
+a ──┐
+    ├──→ x             b ──→ x       x は破棄済み
+b ──┘</code></pre> <p>①で <code>a</code> が所有権を手放しても，<code>b</code> が所有している間は <code>*b</code> を評価できる．②では最後の所有者が手放すため，<code>x</code> が破棄される．①と②を省いた場合は，スコープを抜けて <code>b</code> と <code>a</code> が破棄されるときに，それぞれが所有権を手放す．このように，資源の管理をオブジェクトの初期化と破棄に結び付ける手法を <dfn id="define2">RAII</dfn>（Resource Acquisition Is Initialization）という．</p> <h3 id="所有者の数をどう管理するか">所有者の数をどう管理するか</h3> <p>図で <code>x</code> に矢印を向けている所有者の集合を \(S\) とし，その要素数を \(n = |S |\) とする．所有者が一つ増えれば \(n\) は \(1\) 増え，一つ手放せば \(1\) 減る．共有の例では \(n\) が \(2\)，\(1\)，\(0\) の順に変わる．どの変数が残っているかを知らなくても，減らした直後に \(n = 0\) かを調べれば，最後の所有者が手放したかどうかが分かる．</p> <p>この整数を対象ごとの管理情報に記録する方法を<dfn id="define3">参照カウント</dfn>という．C++ の <code>std::shared_ptr</code> では各所有者が同じ管理ブロックを参照し，Rust の <code>Rc&lt;T&gt;</code> でも各所有者が同じ割り当てに置かれたカウントを共有する．コピーや <code>clone</code> でカウントを増やし，所有権を手放すと減らす．減らした結果が \(0\) になったところで，管理している値を破棄する．</p> <p>この判定で分かるのは，対象の所有者が残っているかどうかである．たとえば二つのオブジェクトが互いを共有所有していると，外側からの所有者がすべて手放しても，それぞれに相手からの矢印が一本残る．そのため両方のカウントが \(1\) のままになり，どちらも破棄されない．</p> <h2 id="一人だけが所有する場合">一人だけが所有する場合</h2> <p><dfn id="define4">スマートポインタ</dfn>とは，ポインタのように対象を参照でき，所有権の管理などの機能も持つ型である．一つの対象を一人で所有する型には，C++ の <code>std::unique_ptr</code> や Rust の <code>Box&lt;T&gt;</code> がある．どちらもムーブによって所有権を移せる．</p> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#C678DD">#include</span><span style="color:#98C379"> &#x3C;memory></span></span>
+<span class="line"><span style="color:#C678DD">#include</span><span style="color:#98C379"> &#x3C;utility></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C678DD">int</span><span style="color:#61AFEF"> main</span><span style="color:#ABB2BF">() &#123;</span></span>
+<span class="line"><span style="color:#C678DD">    auto</span><span style="color:#ABB2BF"> a </span><span style="color:#C678DD">=</span><span style="color:#ABB2BF"> std::</span><span style="color:#61AFEF">make_unique</span><span style="color:#ABB2BF">&#x3C;</span><span style="color:#C678DD">int</span><span style="color:#ABB2BF">>(</span><span style="color:#D19A66">42</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#C678DD">    auto</span><span style="color:#ABB2BF"> b </span><span style="color:#C678DD">=</span><span style="color:#ABB2BF"> std::</span><span style="color:#61AFEF">move</span><span style="color:#ABB2BF">(a);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E5C07B">    a</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">reset</span><span style="color:#ABB2BF">();</span><span style="color:#7F848E;font-style:italic">  // a はすでに空</span></span>
+<span class="line"><span style="color:#E5C07B">    b</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">reset</span><span style="color:#ABB2BF">();</span><span style="color:#7F848E;font-style:italic">  // ここで int が破棄される</span></span>
+<span class="line"><span style="color:#ABB2BF">&#125;</span></span></code></pre> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="rust"><code><span class="line"><span style="color:#C678DD">fn</span><span style="color:#61AFEF"> main</span><span style="color:#ABB2BF">() &#123;</span></span>
+<span class="line"><span style="color:#C678DD">    let</span><span style="color:#E06C75"> a</span><span style="color:#56B6C2"> =</span><span style="color:#E5C07B"> Box</span><span style="color:#ABB2BF">::</span><span style="color:#61AFEF">new</span><span style="color:#ABB2BF">(</span><span style="color:#D19A66">42</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#C678DD">    let</span><span style="color:#E06C75"> b</span><span style="color:#56B6C2"> =</span><span style="color:#E06C75"> a</span><span style="color:#ABB2BF">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#61AFEF">    drop</span><span style="color:#ABB2BF">(</span><span style="color:#E06C75">b</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#ABB2BF">&#125;</span></span></code></pre> <p><code>b</code> の初期化で矢印の始点が <code>a</code> から <code>b</code> に移る．矢印の先の対象は同じ場所にあり，生存期間も続いている．<code>b</code> が所有権を手放すと，対象が破棄される．ムーブ後，C++ の例では <code>a</code> が空になり，Rust の例では <code>a</code> の値が移動済みなので，その値を再び使うコードはコンパイル時に拒否される．</p> <p>この違いは，対象を一時的に借りるときにも現れる．たとえば，所有者が持つ <code>42</code> への参照を取得し，所有者を破棄してから参照を使う場合を考える．C++ では参照を使う時点まで対象が生きていることをプログラマが保証する必要がある．Rust では，所有者を破棄した後にも借りた参照が使われると，コンパイラがそのコードを拒否する．<code>Box&lt;T&gt;</code> は，このようにムーブと借用を検査する言語の仕組みの上で使われる．</p> <p>所有者を一つに制限すると，所有者自身が対象の破棄を引き受けられる．この例では，<code>std::unique_ptr</code> や <code>Box&lt;T&gt;</code> が所有している値を手放す際に破棄し，所有者の数を共有の管理情報に記録する必要はない．</p> <h2 id="生きている間だけ所有権を得る">生きている間だけ所有権を得る</h2> <p>共有されている対象に対して，生存期間を延ばさずに参照を残すこともできる．C++ では <code>std::weak_ptr</code>，Rust では <code>std::rc::Weak&lt;T&gt;</code> を使う．その参照から所有権を得ようとする操作が，C++ の <code>lock()</code> と Rust の <code>upgrade()</code> である．</p> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="cpp"><code><span class="line"><span style="color:#C678DD">#include</span><span style="color:#98C379"> &#x3C;memory></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C678DD">int</span><span style="color:#61AFEF"> main</span><span style="color:#ABB2BF">() &#123;</span></span>
+<span class="line"><span style="color:#C678DD">    auto</span><span style="color:#ABB2BF"> a </span><span style="color:#C678DD">=</span><span style="color:#ABB2BF"> std::</span><span style="color:#61AFEF">make_shared</span><span style="color:#ABB2BF">&#x3C;</span><span style="color:#C678DD">int</span><span style="color:#ABB2BF">>(</span><span style="color:#D19A66">42</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#C678DD">    auto</span><span style="color:#ABB2BF"> b </span><span style="color:#C678DD">=</span><span style="color:#ABB2BF"> a;</span></span>
+<span class="line"><span style="color:#ABB2BF">    std::weak_ptr</span><span style="color:#C678DD">&#x3C;int></span><span style="color:#ABB2BF"> w </span><span style="color:#C678DD">=</span><span style="color:#ABB2BF"> a;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E5C07B">    a</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">reset</span><span style="color:#ABB2BF">();</span></span>
+<span class="line"><span style="color:#ABB2BF">    &#123;</span></span>
+<span class="line"><span style="color:#C678DD">        auto</span><span style="color:#ABB2BF"> held </span><span style="color:#C678DD">=</span><span style="color:#E5C07B"> w</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">lock</span><span style="color:#ABB2BF">();</span><span style="color:#7F848E;font-style:italic">  // b が所有しているので成功する</span></span>
+<span class="line"><span style="color:#7F848E;font-style:italic">        // このブロックの終わりで held は所有権を手放す</span></span>
+<span class="line"><span style="color:#ABB2BF">    &#125;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E5C07B">    b</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">reset</span><span style="color:#ABB2BF">();</span></span>
+<span class="line"><span style="color:#C678DD">    auto</span><span style="color:#ABB2BF"> held </span><span style="color:#C678DD">=</span><span style="color:#E5C07B"> w</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">lock</span><span style="color:#ABB2BF">();</span><span style="color:#7F848E;font-style:italic">  // 対象は破棄済みなので空になる</span></span>
+<span class="line"><span style="color:#C678DD">    if</span><span style="color:#ABB2BF"> (</span><span style="color:#56B6C2">!</span><span style="color:#ABB2BF">held) </span><span style="color:#C678DD">return</span><span style="color:#D19A66"> 0</span><span style="color:#ABB2BF">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C678DD">    ++*</span><span style="color:#ABB2BF">held;</span></span>
+<span class="line"><span style="color:#ABB2BF">&#125;</span></span></code></pre> <pre class="astro-code one-dark-pro" style="background-color:#282c34;color:#abb2bf; overflow-x: auto;" tabindex="0" data-language="rust"><code><span class="line"><span style="color:#C678DD">use</span><span style="color:#E5C07B"> std</span><span style="color:#ABB2BF">::</span><span style="color:#E5C07B">rc</span><span style="color:#ABB2BF">::</span><span style="color:#E5C07B">Rc</span><span style="color:#ABB2BF">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C678DD">fn</span><span style="color:#61AFEF"> main</span><span style="color:#ABB2BF">() &#123;</span></span>
+<span class="line"><span style="color:#C678DD">    let</span><span style="color:#E06C75"> a</span><span style="color:#56B6C2"> =</span><span style="color:#E5C07B"> Rc</span><span style="color:#ABB2BF">::</span><span style="color:#61AFEF">new</span><span style="color:#ABB2BF">(</span><span style="color:#D19A66">42</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#C678DD">    let</span><span style="color:#E06C75"> b</span><span style="color:#56B6C2"> =</span><span style="color:#E5C07B"> Rc</span><span style="color:#ABB2BF">::</span><span style="color:#61AFEF">clone</span><span style="color:#ABB2BF">(&#x26;</span><span style="color:#E06C75">a</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#C678DD">    let</span><span style="color:#E06C75"> w</span><span style="color:#56B6C2"> =</span><span style="color:#E5C07B"> Rc</span><span style="color:#ABB2BF">::</span><span style="color:#61AFEF">downgrade</span><span style="color:#ABB2BF">(&#x26;</span><span style="color:#E06C75">a</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#61AFEF">    drop</span><span style="color:#ABB2BF">(</span><span style="color:#E06C75">a</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#ABB2BF">    &#123;</span></span>
+<span class="line"><span style="color:#C678DD">        let</span><span style="color:#E06C75"> held</span><span style="color:#56B6C2"> =</span><span style="color:#E06C75"> w</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">upgrade</span><span style="color:#ABB2BF">();</span></span>
+<span class="line"><span style="color:#61AFEF">        assert!</span><span style="color:#ABB2BF">(</span><span style="color:#E06C75">held</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">is_some</span><span style="color:#ABB2BF">());</span></span>
+<span class="line"><span style="color:#ABB2BF">    &#125;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#61AFEF">    drop</span><span style="color:#ABB2BF">(</span><span style="color:#E06C75">b</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#C678DD">    let</span><span style="color:#E5C07B"> Some</span><span style="color:#ABB2BF">(</span><span style="color:#E06C75">held</span><span style="color:#ABB2BF">) </span><span style="color:#56B6C2">=</span><span style="color:#E06C75"> w</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">upgrade</span><span style="color:#ABB2BF">() </span><span style="color:#C678DD">else</span><span style="color:#ABB2BF"> &#123; </span><span style="color:#C678DD">return</span><span style="color:#ABB2BF"> &#125;;</span></span>
+<span class="line"><span style="color:#61AFEF">    println!</span><span style="color:#ABB2BF">(</span><span style="color:#98C379">"&#123;&#125;"</span><span style="color:#ABB2BF">, *</span><span style="color:#E06C75">held</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#ABB2BF">&#125;</span></span></code></pre> <p>最初の取得に成功したとき，<code>held</code> は対象の所有権を持つ．内側のブロックの終わりで <code>held</code> が破棄され，残る所有者は <code>b</code> だけになる．もし <code>held</code> を <code>b</code> が手放した後まで生かしておけば，対象はその時点でも生きており，二度目の取得も成功する．</p> <p>取得できなかった場合，C++ の <code>lock()</code> は空の <code>std::shared_ptr</code> を返し，Rust の <code>upgrade()</code> は <code>None</code> を返す．ここではどちらも，取得できなければその場で関数を抜ける．一方，新しい対象を作る <code>std::make_shared</code> や <code>Rc::new</code> は，正常に値を返した時点で，その値が対象を所有している．取得の直後に確認が要るかどうかは，呼び出した操作が対象を持たない結果を返し得るかで決まる．</p>  </main> <footer>Copyright © raygo All Rights Reserved since 2016.</footer>      <script type="module">const checkbox = document.querySelector("[data-chat-toggle]");
+
+if (checkbox instanceof HTMLInputElement) {
+  const updateChatDisplay = (checked) => {
+    document.querySelectorAll(".you, .me").forEach((content) => {
+      if (!(content instanceof HTMLElement)) return;
+      content.style.display = checked ? "block" : "none";
+    });
+  };
+
+  updateChatDisplay(checkbox.checked);
+  checkbox.addEventListener("change", () => {
+    updateChatDisplay(checkbox.checked);
+  });
+}
+</script> <script type="module">const updateProgress = () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+  document.documentElement.style.setProperty("--reading-progress", String(Math.min(1, Math.max(0, ratio))));
+};
+
+updateProgress();
+window.addEventListener("scroll", updateProgress, { passive: true });
+window.addEventListener("resize", updateProgress);
+</script> <script type="module">// The mobile header sticks with a negative top offset so that the title block
+// scrolls out of view and only the breadcrumb bar stays pinned. The offset is
+// the title's height, which varies with the title text, so it is measured here.
+// The "is-stuck" class marks the state where the bar has reached the top edge,
+// which is what turns the header background translucent.
+// --header-height feeds --scroll-offset, so anchor targets land below the
+// pinned header instead of underneath it.
+const header = document.querySelector("header");
+const bar = document.querySelector(".header-sticky-bar");
+
+if (header && bar) {
+  let titleHeight = 0;
+
+  const updateStuck = () => {
+    header.classList.toggle("is-stuck", window.scrollY > titleHeight);
+  };
+
+  const updateOffset = () => {
+    // Both rects shift together while stuck, so this distance stays correct.
+    const offset = bar.getBoundingClientRect().top - header.getBoundingClientRect().top;
+    titleHeight = Math.max(0, Math.round(offset));
+    document.documentElement.style.setProperty("--header-title-height", `${titleHeight}px`);
+    document.documentElement.style.setProperty("--header-height", `${Math.round(header.offsetHeight)}px`);
+    updateStuck();
+  };
+
+  updateOffset();
+  window.addEventListener("scroll", updateStuck, { passive: true });
+  window.addEventListener("resize", updateOffset);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateOffset);
+  }
+}
+</script> <script>
+        document.querySelectorAll("pre.astro-code").forEach((codeBlock) => {
+          const wrapper = document.createElement("div");
+          wrapper.className = "code-block-wrapper";
+          codeBlock.parentNode?.insertBefore(wrapper, codeBlock);
+          wrapper.appendChild(codeBlock);
+
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "code-copy-button";
+          button.innerHTML = `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="10" height="12" rx="1.5"></rect>
+              <rect x="5" y="4" width="10" height="12" rx="1.5"></rect>
+            </svg>
+          `;
+          button.setAttribute("aria-label", "コードをコピー");
+
+          button.addEventListener("click", async () => {
+            const code = codeBlock.textContent ?? "";
+
+            try {
+              await navigator.clipboard.writeText(code);
+              button.classList.add("is-copied");
+              button.setAttribute("aria-label", "コピーしました");
+            } catch {
+              button.classList.add("is-failed");
+              button.setAttribute("aria-label", "コピーに失敗しました");
+            }
+
+            window.setTimeout(() => {
+              button.classList.remove("is-copied", "is-failed");
+              button.setAttribute("aria-label", "コードをコピー");
+            }, 1400);
+          });
+
+          wrapper.appendChild(button);
+        });
+      </script> </body> </html>

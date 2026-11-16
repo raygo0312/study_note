@@ -11,7 +11,7 @@ breadcrumbs:
 
 便利なので，真理関数として同値や排他的論理和を新たに定義する．
 
-:::section.def
+:::section.definition
   #### 同値
 
   - $A, B$: 論理式
@@ -45,7 +45,7 @@ breadcrumbs:
 
 本サイトでは演算子の優先順位や，括弧の省略の形式的な定義は行わなず，例をもって説明する．
 
-:::section.ex
+:::section.example
   命題$P, Q, R$に対して，次を満たす．
 
   - $ not P and Q :arrow.l.r.double.long (not P) and Q $
@@ -79,7 +79,7 @@ breadcrumbs:
 
 量化子は適用範囲を決める必要があり，その範囲を括弧で囲わなければならない．しかし，変項が増えると括弧が煩雑になってしまうため，省略を考える．他にも便利な記法として次のものを定める．
 
-:::section.def
+:::section.definition
   #### 適用範囲の省略
 
   - $lambda$: 量化子
@@ -134,7 +134,7 @@ breadcrumbs:
 
 否定した命題や述語はよく使われる．そのたびに，先頭に$not$をつけて括弧でくくっていては，冗長的で認識しづらい．量化子や関係演算子に斜線を入れることで否定を表現する．
 
-:::section.def
+:::section.definition
   #### 量化子の否定
 
   - $lambda$: 量化子
@@ -155,7 +155,7 @@ breadcrumbs:
 
 向きがある関係を表す演算子は表現力を上げるために逆向きで表すことがある．
 
-:::section.def
+:::section.definition
   - $prec$: 関係演算子
   - $A, B$: 論理式
 
@@ -166,7 +166,7 @@ breadcrumbs:
 
 あまり好ましくないが，簡潔に表現するために次の省略を定義する．
 
-:::section.def
+:::section.definition
   - $prec$: 関係演算子
   - $A, B, C$: 論理式
 

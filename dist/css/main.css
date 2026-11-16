@@ -545,32 +545,33 @@ section::before {
   letter-spacing: 0.06em;
 }
 
-section.def {
+section.definition {
   --section-color: var(--color-definition);
   --section-label: "定義： ";
 }
 
-section.axm {
+section.axiom,
+section.axiom {
   --section-color: var(--color-axiom);
   --section-label: "公理： ";
 }
 
-section.thm {
+section.theorem {
   --section-color: var(--color-theorem);
   --section-label: "定理： ";
 }
 
-section.prob {
+section.problem {
   --section-color: var(--color-problem);
   --section-label: "問題： ";
 }
 
-section.ex {
+section.example {
   --section-color: var(--color-example);
   --section-label: "例： ";
 }
 
-section.lem {
+section.lemma {
   --section-color: var(--color-lemma);
   --section-label: "補題： ";
 }
@@ -979,7 +980,7 @@ table {
   border: 1px solid var(--color-border-table);
   border-radius: var(--radius-panel);
   overflow: hidden;
-  text-align: center;
+  text-align: left;
   border-collapse: separate;
   border-spacing: 0;
   font-family: var(--font-ui);
@@ -997,6 +998,7 @@ tr:last-child :is(th, td) {
 }
 
 th {
+  text-align: left;
   color: var(--color-text);
   background: var(--color-table-heading);
   font-weight: 700;

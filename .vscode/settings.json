@@ -1,9 +1,18 @@
 {
-  "liveServer.settings.port": 5501,
-  "liveServer.settings.NoBrowser": false,
-  "liveServer.settings.donotShowInfoMsg": false,
+  "liveServer.settings.ignoreFiles": [
+    ".vscode/**",
+    "**/*.scss",
+    "**/*.sass",
+    "**/*.ts",
+    "node_modules/**",
+    "venv/**",
+    ".venv/**",
+    "dist",
+    "src",
+    "public",
+    "tools"
+  ],
   "[mdr]": {
     "editor.defaultFormatter": "raygo0312.mdr-language-support"
-  },
-  "remote.autoForwardPortsFallback": 0
+  }
 }

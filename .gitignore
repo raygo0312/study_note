@@ -3,6 +3,7 @@ node_modules
 !/.astro/content.d.ts
 !/.astro/types.d.ts
 .mdr-generated
+live-reload.trigger
 tools/mdr-compiler/node_modules
 tools/mdr-vscode/dist
 tools/mdr-vscode/*.vsix

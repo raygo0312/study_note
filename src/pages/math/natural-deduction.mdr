@@ -17,7 +17,7 @@ breadcrumbs:
 ### 証明図
 推論の流れの表し方を考える．*推論図*とは推論の流れを木のように表す図である．ある推論規則では前提を取り除く，*打ち消し*という操作がある．打ち消される前提を*仮定*という．推論規則のみを用いているとき，推論図を*演繹図*という．前提がないとき，演繹図を*証明図*という．
 
-:::section.def
+:::section.definition
   #### 推論図
   $A_1, A_2, dots, A_n arrow.r.double.long A$を次の図のように表し，
   \begin{prooftree}
@@ -58,7 +58,7 @@ breadcrumbs:
 ### $arrow.rrow.r$の推論規則
 $arrow.r row.r$は$A$ならば$B$である．すなわち，$A$が成り立つときは$B$が成り立つことを意味する．これに$A$が成り立つという情報があれば，$B$が成り立つことが導ける．つまり次の推論が成り立つ． $ A, A arrow.rrow.r B arrow.r.double.long B . $ これは*構成的仮言的三段論法*(前件肯定式)という名前で知られる．また，$arrow.r, prove$はそれぞれ同じ意味として扱いたいので， $gt$ を認めるとする．この推論規則を用いるときは，前提を打ち消しという操作ができる． \begin{prooftree} \AXC{$A$} \UIC{$dots.v$} \UIC{$B$} \end{prooftree} この推論図は$A$を前提に$B$を推論すると読む．この推論図を次のように推論するとき， \begin{prooftree} \AXC{$A$} \UIC{$dots.v$} \UIC{$B$} \RL{$i$} \UIC{$A arrow.rrow.r B$} \end{prooftree} Aを仮定としたので，上にバーをつけて前提から除外することができる． \begin{prooftree} \AXC{} \RL{$i$} \UIC{$A$} \UIC{$dots.v$} \UIC{$B$} \RL{$i$} \UIC{$A arrow.r B$} \end{prooftree} としてよい．
 
-:::section.axm
+:::section.axiom
   #### $arrow.r "I"$
   - $A, B$: 論理式
   \begin{prooftree} \AXC{} \RL{$i$} \UIC{$A$} \UIC{$dots.v$} \UIC{$B$} \RL{$i$} \LL{$arrow.r I$} \UIC{$A arrow.r B$} \end{prooftree}
@@ -78,17 +78,17 @@ $arrow.r row.r$は$A$ならば$B$である．すなわち，$A$が成り立つ�
   :::
 :::
 
-:::section.ex
+:::section.example
   $A, A arrow.r B, A arrow.r B arrow.r C$を前提として推論をする． \begin{prooftree} \AXC{$A$} \AXC{$A arrow.r B$} \LL{$arrow.r E$} \BIC{$B$} \AXC{$A$} \AXC{$A arrow.r B arrow.r C$} \LL{$arrow.r E$} \BIC{$B arrow.r C$} \LL{$arrow.r E$} \BIC{$C$} \end{prooftree} よって，$A, A arrow.r B, A arrow.r B arrow.r C prove C$である．
 :::
 
-:::section.ex
+:::section.example
   \begin{prooftree} \AXC{} \RL{$2$} \UIC{$A$} \AXC{} \RL{$1$} \UIC{$A arrow.r B$} \LL{$arrow.r E$} \BIC{$B$} \RL{$1$} \LL{$arrow.r I$} \UIC{$(A arrow.r B) arrow.r B$} \RL{$2$} \LL{$arrow.r I$} \UIC{$A arrow.r (A arrow.r B) arrow.r B$} \end{prooftree} よって，$prove A arrow.r (A arrow.r B) arrow.r B$である．
 :::
 
 打ち消しの対応に使った数字は数字な必要はなく，順序にも意味はない．打ち消しでどの打ち消し線が引かれたかが分かればどんな文字を用いてもよい．複数の前提が同じ論理式のときは一度の推論で複数打ち消すこともできる．また，使用した推論規則や打消しの対応に使った数字は明らならば省略してもよい．
 
-:::section.ex
+:::section.example
   \begin{prooftree} \AXC{} \RL{$star$} \UIC{$A$} \AXC{} \RL{$star$} \UIC{$A$} \AXC{} \RL{$0$} \UIC{$A arrow.r A arrow.r B$} \BIC{$A arrow.r B$} \BIC{$B$} \UIC{$B arrow.r B$} \RL{$star$} \UIC{$A arrow.r B arrow.r B$} \RL{$0$} \UIC{$(A arrow.r B arrow.r B) arrow.r A arrow.r B arrow.r B$} \end{prooftree}
 :::
 
@@ -98,7 +98,7 @@ $A_1 and A_2$は$A_1$で$A_2$なことを意味するから，$A_1$と$A_2$が�
 
 $A_1 or A_2$は$A_1$または$A_2$なことを意味するから，どちらか一方でも成り立てばいいので，$A_1$か$A_2$が前提のとき$A_1 or A_2$が導ける．これを*拡大律*と言ったりもする．また，$A_1 or A_2$からは$A_1$と$A_2$で場合分けしたあと，それぞれについて$B$を推論できれば，$A_1 or A_2$から$B$が導ける．これは*構成的両刃論法*という名前で知られる．場合分けのことである．
 
-:::section.axm
+:::section.axiom
   #### $and "I"$
 
   - $A, B$: 論理式
@@ -124,7 +124,7 @@ $A_1 or A_2$は$A_1$または$A_2$なことを意味するから，どちらか�
 
 $forall$はすべてについて成り立つという意味だが，これは対象の集合${a_1, a_2, dots{ "}" }$の元すべてで成り立つということである．また，$exists$も成り立つ元が一つ以上あるという意味である．つまり， $ forall F(x) arrow.l.r.double.long F(a_1) and F(a_2) and dots.c $ $ exists F(x) arrow.l.r.double.long F(a_1)or F(a_2) or dots.c $ と書きたいが，これだと無限に列挙することになってしまうため量化子を用いて表しているに過ぎない．これをもとに推論規則を定める．
 
-:::section.axm
+:::section.axiom
   #### $forall "I"$
 
   - $F(x)$: 論理式
@@ -150,7 +150,7 @@ $forall$はすべてについて成り立つという意味だが，これは対
 
 $not A$は$A$でないことを意味する．背理法の論法を推論規則に定める．また，$A$とその否定$not A$から矛盾$bot$を推論できるとする．
 
-:::section.axm
+:::section.axiom
   #### $not "I"$
 
   - $A$: 論理式
@@ -168,7 +168,7 @@ $not A$は$A$でないことを意味する．背理法の論法を推論規則�
 
 $arrow.r$が含まれている推論規則には二つの問題点がある．一つ目はもしこの論理体系で$arrow.r$を使用しない場合にこの推論規則を使用することができない．二つ目は冗長なこと．$arrow.r$からの推論をするために，$arrow.r$を作る推論が必要がある．そのため，$arrow.r "I"$を一緒に使用することが多い．これをまとめて1つの推論規則とするほうが都合がいい．
 
-:::section.axm
+:::section.axiom
   #### $or "E"$
 
   - $A_1, A_2, B$: 論理式
@@ -191,7 +191,7 @@ $arrow.r$が含まれている推論規則には二つの問題点がある．�
 
 これらの推論規則のみからなる論理体系を*最小論理*という．この論理体系では今後紹介する双対性すら成り立たない．これに，*選言的三段論法*を満たす公理を追加すると，*直観主義論理*\[*直感論理*，*構成的論理*\]という論理体系となる．さらに，*排中律*という公理を追加すると，*古典論理*という論理体系になる．一般的な数学では古典論理が採用されているため，古典論理で成り立つ範囲について扱う．また，*二重否定の除去*は「選言的三段論法かつ排中律」と同値として知られているため，最小論理に二重否定の除去を推論規則として古典論理を構成することもある．同値なことの証明は後で行う．
 
-:::section.axm
+:::section.axiom
   #### 選言的三段論法
 
   - $A, B$: 論理式
@@ -212,7 +212,7 @@ $arrow.r$が含まれている推論規則には二つの問題点がある．�
 
 推論と論理式を自由に変換するために，*演繹定理*を用いる．
 
-:::section.thm
+:::section.theorem
   #### 演繹定理
 
   - $Gamma$: 論理式の集合
@@ -232,7 +232,7 @@ $arrow.r$が含まれている推論規則には二つの問題点がある．�
 
 *爆発律*は矛盾からは任意の論理式が導けるという推論規則で，感覚的には間違えてそうである．
 
-:::section.axm
+:::section.axiom
   #### 爆発律
 
   - $A$: 論理式
@@ -241,7 +241,7 @@ $arrow.r$が含まれている推論規則には二つの問題点がある．�
 
 爆発律と選言的三段論法の等価性を証明するには*同一律*が必要である．
 
-:::section.thm
+:::section.theorem
   #### 同一律
 
   - $A$: 論理式
@@ -272,7 +272,7 @@ $arrow.r$が含まれている推論規則には二つの問題点がある．�
 
 選言的三段論法の代わりに爆発律を用いて次の定理を証明する．
 
-:::section.thm
+:::section.theorem
   #### 「爆発律，排中律」と二重否定の除去の等価性
 
   最小論理上で「爆発律，排中律」と二重否定の除去は等価である．
@@ -296,7 +296,7 @@ $arrow.r$が含まれている推論規則には二つの問題点がある．�
 
 代入原理を示すために次の定理を用意する．
 
-:::section.thm
+:::section.theorem
   #### $arrow.r$の置換
 
   - $A, B$: 論理式
@@ -311,7 +311,7 @@ $arrow.r$が含まれている推論規則には二つの問題点がある．�
   :::
 :::
 
-:::section.thm
+:::section.theorem
   #### $arrow.l.r$の反射律
 
   - $A$: 論理式
@@ -354,7 +354,7 @@ $arrow.r$が含まれている推論規則には二つの問題点がある．�
   :::
 :::
 
-:::section.axm
+:::section.axiom
   #### $=$
 
   $=$とは反射律と代入原理を満たす項の関係演算子である．
@@ -373,7 +373,7 @@ $arrow.r$が含まれている推論規則には二つの問題点がある．�
 
 等価性は同値性を満たす．*同値性*とは反射律，対称律，推移律が成り立つことである．等価性から同値性のそれぞれの性質を証明する．
 
-:::section.thm
+:::section.theorem
   #### $arrow.l.r$の対称律
 
   - $A, B$: 論理式
@@ -405,7 +405,7 @@ $arrow.l.r$と$=$の対称律と推移律の証明は等価性以外の$arrow.l.
 
 この後の証明に便利なので，*二重否定律*を証明する．
 
-:::section.thm
+:::section.theorem
   #### 二重否定律
 
   - $A$: 論理式
@@ -424,7 +424,7 @@ $arrow.l.r$と$=$の対称律と推移律の証明は等価性以外の$arrow.l.
 
 *双対性*について証明したいが，まずは単純な*De Morganの法則*について証明していく．
 
-:::section.thm
+:::section.theorem
   #### De Morganの法則
 
   - $A, B$: 論理式
@@ -486,7 +486,7 @@ $arrow.l.r$と$=$の対称律と推移律の証明は等価性以外の$arrow.l.
 
 論理式における*双対*とは，$and$と$or$，$forall$と$exists$を交換した論理式のことである．このとき，次の定理が成り立つ．
 
-:::section.thm
+:::section.theorem
   #### 双対性
 
   $n$個の論理式または述語を引数に取る論理式$F(B_1, dots, B_n)$の双対$F^*(B_1, dots, B_n)$としたとき， $ not F(B_1, dots, B_n) arrow.l.r F^*(not B_1, dots, not B_n) $ が成り立つ．
@@ -504,13 +504,13 @@ $arrow.l.r$と$=$の対称律と推移律の証明は等価性以外の$arrow.l.
 
 トートロジー$top$を次のように定義する．トートロジーは恒真命題である．
 
-:::section.def
+:::section.definition
   #### トートロジー
 
   $ top :arrow.l.r.double.long not bot $
 :::
 
-:::section.thm
+:::section.theorem
   #### トートロジー
 
   $top$は定理である．
@@ -539,7 +539,7 @@ $arrow.l.r$と$=$の対称律と推移律の証明は等価性以外の$arrow.l.
 
 真理関数の重要な定理のうち，まだ紹介していないものを次にまとめる．
 
-:::section.thm
+:::section.theorem
   #### 交換律
 
   - $A, B$: 論理式
@@ -670,7 +670,7 @@ $arrow.l.r$と$=$の対称律と推移律の証明は等価性以外の$arrow.l.
 
 量化子の重要な定理のうち，まだ紹介していないものを次にまとめる．
 
-:::section.thm
+:::section.theorem
   #### 束縛変数の文字置換
 
   - $F(x)$: 論理式

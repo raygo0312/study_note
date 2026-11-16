@@ -13,7 +13,7 @@ breadcrumbs:
 
 集合に用意されている2項述語は$=$と$in$である．$=$は等号関係をもつ．$in$はZFC公理系で性質を定められている．$a in b$を$a$は$b$に*属する*といい，$a$を$b$の*元*という．$in$を帰属関係という．$=$の公理を次にまとめると，
 
-:::section.axm#axm-equality
+:::section.axiom#axm-equality
   #### 等号関係の反射律
 
   $ forall x, x = x $
@@ -26,7 +26,7 @@ breadcrumbs:
 
 等号関係は同値関係の一種である．*同値関係*とは反射律，*対称律*，推移律が成り立つ関係のことである．つまり，反射律と代入原理から，対象律と推移律を示すことができる．
 
-:::section.thm
+:::section.theorem
   #### 等号関係の対称律
 
   $ forall x y, x = y arrow.r y = x $
@@ -87,7 +87,7 @@ breadcrumbs:
 
 集合の関係を表す述語をもう一つ定義する．$a$の元の全てが$b$に属するとき，$a subset b$と表し，$a$は$b$に*含まれる*，$a$は$b$の部分集合という．$subset$を*包含関係*という．$subset$を$subset.eq$とも表す．
 
-:::section.def
+:::section.definition
   #### 部分集合
 
   $ a subset b & :arrow.l.r.double.long forall x, x in a arrow.r x in b\ b supset a & :arrow.l.r.double.long a subset b $
@@ -99,7 +99,7 @@ breadcrumbs:
 
 $subset$の定義からわかる定理を示す．
 
-:::section.thm
+:::section.theorem
   #### 部分集合の要素包含性
 
   - $a, b, c$: 集合
@@ -114,7 +114,7 @@ $subset$の定義からわかる定理を示す．
 
 定義より$subset$は$arrow.r$のように扱える．つまり$arrow.r$と同様の性質が使える．しかし，$subset$は集合から論理値を返す述語だからすべての性質が使えるわけではないので注意が必要である．次の3つの性質を満たす関係を*順序関係*という．つまり，$subset$は順序関係である．反対称律は外延性公理そのものである．
 
-:::section.thm
+:::section.theorem
   #### 部分集合の反射律
 
   - $a$: 集合
@@ -165,7 +165,7 @@ $subset$の定義からわかる定理を示す．
 
 *外延性*とは論理学的に，具体例を表すことである．集合論では具体例が重複している場合，1つとしてみる．また，具体例に順番がない性質のことである．
 
-:::section.axm
+:::section.axiom
   #### 外延性公理
 
   $ & forall x y, forall z (z in x arrow.l.r z in y) arrow.r x = y\ arrow.l.r.double.long & forall x y, x subset y and y subset x arrow.r x = y $
@@ -189,7 +189,7 @@ $subset$の定義からわかる定理を示す．
 
 *空集合*とは要素が一つもない集合のことである．空集合を${}$，$0$，$emptyset$と表す．
 
-:::section.def
+:::section.definition
   #### 空集合
 
   「空集合$0$」とは $ forall x, x in.not 0 $
@@ -199,13 +199,13 @@ $subset$の定義からわかる定理を示す．
 
 空集合公理とは，空集合の存在を認めることである．空集合公理は他の公理から証明できるが，議論の流れとして，空集合を作っておきたかったので載せた．
 
-:::section.axm
+:::section.axiom
   #### 空集合公理
 
   $ & exists x forall y, y in.not x\ arrow.l.r.double.long & exists 0 $
 :::
 
-:::section.thm
+:::section.theorem
   #### 空集合の一意性
 
   空集合は一意である．
@@ -234,7 +234,7 @@ $subset$の定義からわかる定理を示す．
 
 *対*\[*非順序対*\]とは二つの集合$a, b$のみを元とする集合${a, b}$のことをいう．
 
-:::section.def
+:::section.definition
   #### 対
 
   - $a, b$: 集合
@@ -243,7 +243,7 @@ $subset$の定義からわかる定理を示す．
 
 対の定義からわかる性質を示す．
 
-:::section.thm
+:::section.theorem
   #### 対の交換則
 
   - $a, b$: 集合
@@ -318,13 +318,13 @@ $subset$の定義からわかる定理を示す．
   :::
 :::
 
-:::section.axm
+:::section.axiom
   #### 対公理
 
   $ & forall x y exists z forall w, w in z arrow.l.r w = x or w = y\ arrow.l.r.double.long & forall x y exists {x, y}. $
 :::
 
-:::section.thm
+:::section.theorem
   #### 対の一意性
 
   - $a, b$: 集合
@@ -354,7 +354,7 @@ $subset$の定義からわかる定理を示す．
 
 *1元集合*とは元$a$をただ1つのみもつ集合${a}$のことである．外延性公理と対公理を用いることで1元集合の性質が説明できる．
 
-:::section.def
+:::section.definition
   #### 1元集合
 
   - $a$: 集合
@@ -363,7 +363,7 @@ $subset$の定義からわかる定理を示す．
 
 1元集合は対から定義されるから，対の性質から直ちにわかる性質がある．
 
-:::section.thm
+:::section.theorem
   #### 1元集合の元
 
   - $a$: 集合
@@ -402,14 +402,14 @@ $subset$の定義からわかる定理を示す．
 
 *順序対*とは順序を持った対を$(a, b)$のように表す．
 
-:::section.def
+:::section.definition
   #### 順序対
 
   - $a, b$: 集合
   「順序対$(a, b)$」とは $ (a, b) := {{a}, {a, b}} $
 :::
 
-:::section.thm
+:::section.theorem
   #### 順序対の等号性
 
   - $a, b, a', b'$: 集合
@@ -436,7 +436,7 @@ $subset$の定義からわかる定理を示す．
 
 順序対を$n$個の組として拡張する．まだ自然数は定義していないが，自然数を定義するのに必要な順序組は高々有限個なので必要に応じて構成すればよい．
 
-:::section.def
+:::section.definition
   #### 順序組
 
   #### 0組(空集合)
@@ -460,7 +460,7 @@ $subset$の定義からわかる定理を示す．
   $ (a_1, dots, a_n) :arrow.l.r.double.long (a_1, (a_2, dots, a_n)) $
 :::
 
-:::section.thm
+:::section.theorem
   #### 順序組の性質
 
   - $n$: 自然数
@@ -493,7 +493,7 @@ $subset$の定義からわかる定理を示す．
 
 対公理と和集合公理より有限個の集合の存在が示せる．そのような集合を表す表記を定義する．まだ，自然数を定義していないため，ここでは紹介にとどめる．
 
-:::section.def
+:::section.definition
   #### 外延記法
 
   - $n$: 自然数
@@ -503,14 +503,14 @@ $subset$の定義からわかる定理を示す．
 
 *和集合*\[*合併*\]とはその集合の元の元の全体である．$a$の和集合を$union.big a$と表す．
 
-:::section.def
+:::section.definition
   #### 和集合
 
   - $a$: 集合
   「和集合$union.big a$」とは $ forall x, x in union.big a arrow.l.r exists y(x in y and y in a) $
 :::
 
-:::section.axm
+:::section.axiom
   #### 和集合公理
 
   $ & forall x exists y forall z, z in y arrow.l.r exists w (z in w and w in x)\ arrow.l.r.double.long & forall x exists union.big x $
@@ -518,7 +518,7 @@ $subset$の定義からわかる定理を示す．
 
 対の一意性からわかる通り，$forall x, x in A arrow.l.r F(A)$のような形で定義されていて，高々一つであることは同値変形によりわかる．よって，存在が保証されていれば一意であるため，和集合は一意である．
 
-:::section.def
+:::section.definition
   #### 和集合の演算子
 
   - $a, b$: 集合
@@ -531,14 +531,14 @@ $subset$の定義からわかる定理を示す．
 
 *冪集合*とはその集合の部分集合全部からなる集合のことである．$a$の冪集合を$2^a$や$scr(P)(a)$と表す．冪集合公理は冪集合の存在を保証する．
 
-:::section.def
+:::section.definition
   #### 冪集合
 
   - $a$: 集合
   「冪集合$2^a$」とは $ forall x, x in 2^a arrow.l.r x subset a $
 :::
 
-:::section.axm
+:::section.axiom
   #### 冪集合公理
 
   $ & forall x exists y forall z, z in y arrow.l.r z subset x\ arrow.l.r.double.long & forall x exists 2^x $
@@ -546,7 +546,7 @@ $subset$の定義からわかる定理を示す．
 
 冪集合は一意である．
 
-:::section.thm
+:::section.theorem
   #### 冪和同一性
 
   - $a$: 集合
@@ -593,7 +593,7 @@ $subset$の定義からわかる定理を示す．
 
 公理図式とは公理の述語部分を変数$F$に置き換え，この$F$にそれぞれ述語論理の論理式を代入したものを公理とするものである．
 
-:::section.def
+:::section.definition
   #### 内包表記
 
   - $F(x)$: 論理式
@@ -601,7 +601,7 @@ $subset$の定義からわかる定理を示す．
   「内包表記の集合${x in a mid(|) F(x)}$」とは， $ forall x, x in {x in a mid(|) F(x)} arrow.r x in a and F(x) $
 :::
 
-:::section.axm
+:::section.axiom
   #### 分出公理
 
   - $F(x)$: 論理式
@@ -612,7 +612,7 @@ $subset$の定義からわかる定理を示す．
 
 *積集合*\[*共通部分*\]とは全ての集合の元であるものの全体である．
 
-:::section.def
+:::section.definition
   #### 積集合
 
   - $a, b$: 集合
@@ -630,7 +630,7 @@ $subset$の定義からわかる定理を示す．
 
 *差集合*とは集合$a$に含まれていて，集合$b$に含まれていない集合のことである．この集合を$a without b$で表す．また*全体集合*$U$を定義する．これは，登場するすべての集合を含む集合である．文脈によって決まる．このとき差集合$U without a$を$a$の*補集合*という．$a$の補集合をたまに$overline(a)$と表すことがあるが，あまり使わない．今回は定理の紹介で用いるとする．
 
-:::section.def
+:::section.definition
   #### 差集合
 
   - $a, b$: 集合
@@ -649,7 +649,7 @@ $subset$の定義からわかる定理を示す．
 
 *対称差*とはどちらか一方の集合のみに属してる元の全体のことである．
 
-:::section.def
+:::section.definition
   #### 対称差
 
   - $a, b$: 集合
@@ -662,7 +662,7 @@ $subset$の定義からわかる定理を示す．
 
 *直積集合*とは二つの集合$a, b$の元$x, y$の組$(x, y)$の全体である．この集合を$a times b$と表す．
 
-:::section.def
+:::section.definition
   #### 直積集合
 
   - $a, b$: 集合
@@ -677,7 +677,7 @@ $times$は右結合とする．このとき，$a_1 times dots.c times a_n$は$(x
 
 今まで紹介した集合演算子(和集合，積集合，補集合)について成り立つ定理を紹介する．
 
-:::section.thm
+:::section.theorem
   #### 縮小律
 
   - $a, b$: 集合
@@ -750,7 +750,7 @@ $times$は右結合とする．このとき，$a_1 times dots.c times a_n$は$(x
 
 まずは*関係*から順に定義する．関係は返ってくる元が一つとは限らないものである．
 
-:::section.def
+:::section.definition
   #### 関係
 
   - $a, b$: 集合
@@ -773,7 +773,7 @@ $times$は右結合とする．このとき，$a_1 times dots.c times a_n$は$(x
 
 *写像*とは関数の一般化である．ある集合の元を引数として，もう一つの集合に属する1つの元が返ってくるものである．これを集合で表す．よく$f$で表され，自然数を2倍する写像なら$f(3)$は$6$になる．これを$(3, 6) in f$となるような集合とする．つまり，$f = {(0, 0), (1, 2), (2, 4), (3, 6), dots}$である．
 
-:::section.def
+:::section.definition
   #### 写像
 
   - $a, b$: 集合
@@ -807,7 +807,7 @@ $times$は右結合とする．このとき，$a_1 times dots.c times a_n$は$(x
   :::
 :::
 
-:::section.thm
+:::section.theorem
   #### 写像の外延性
 
   - $a, b$: 集合
@@ -838,7 +838,7 @@ $times$は右結合とする．このとき，$a_1 times dots.c times a_n$は$(x
   :::
 :::
 
-:::section.def
+:::section.definition
   #### 像
 
   - $a, b$: 集合
@@ -885,7 +885,7 @@ $times$は右結合とする．このとき，$a_1 times dots.c times a_n$は$(x
   「合成写像$g compose f$」とは， $ g compose f := {(x, z) in a times c mid(|) (f(x), z) in g} $ つまり，$g compose f(x) = g(f(x))$である．
 :::
 
-:::section.thm
+:::section.theorem
   #### 像の性質
 
   - $a, b$: 集合
@@ -938,7 +938,7 @@ $times$は右結合とする．このとき，$a_1 times dots.c times a_n$は$(x
   :::
 :::
 
-:::section.def
+:::section.definition
   #### 単射
 
   - $a, b$: 集合
@@ -980,7 +980,7 @@ $times$は右結合とする．このとき，$a_1 times dots.c times a_n$は$(x
 
 ### 関数論理式
 
-:::section.def
+:::section.definition
   #### 関数論理式
 
   - $F$: 述語
@@ -994,7 +994,7 @@ $times$は右結合とする．このとき，$a_1 times dots.c times a_n$は$(x
 
 ある集合$I$の元$i$から関数論理式で導かれた集合$x$を集めた集合を認めることとする．これを$I$を*添字集合*\[*添字域*\]とする*族*といい，${x mid(|) exists i in I(F(i, x))}$と表す．この存在を認める公理が置換公理である．
 
-:::section.def
+:::section.definition
   #### 族
 
   - $I$: 集合
@@ -1002,7 +1002,7 @@ $times$は右結合とする．このとき，$a_1 times dots.c times a_n$は$(x
   「族${x mid(|) exists i in I(F(i, x))}$」とは， $ forall x, x in {x mid(|) exists i in I(F(i, x))} arrow.l.r exists i(i in I and F(i, x)) $ $I$を添字集合．$i$を添字という．
 :::
 
-:::section.axm
+:::section.axiom
   #### 置換公理
 
   - $F(x, y)$: 関数論理式
@@ -1011,7 +1011,7 @@ $times$は右結合とする．このとき，$a_1 times dots.c times a_n$は$(x
 
 族が集合であることが認められたことによって，この論理関数式$F$を写像として表現することができる．$F(x, y) arrow.l.r.double.long y = f(x)$とする．$f: I arrow.r {t mid(|) exists i in x (F(i, t))}$である．もちろん述語$F$は関数論理式である．よって，${f(i) mid(|) i in I} := {x mid(|) exists i in I(x = f(i))}$とも表記する．また，$f: i |arrow.r a_i$としたとき集合族を${a_i}_(i in I) := {a_i mid(|) i in I}$とも表記し，明らかな場合は$I$を省略してよい．和集合と積集合を添字集合を用いた表記も定義する．
 
-:::section.def
+:::section.definition
   #### 添字和集合
 
   「族${a_i}_(i in I)$の和集合$union.big_(i in I) a_i$」とは， $ union.big_(i in I) a_i := union.big {a_i}_(i in I) $
@@ -1023,7 +1023,7 @@ $times$は右結合とする．このとき，$a_1 times dots.c times a_n$は$(x
 
 $I = 0$であるとき，${a_i}_(i in I) = 0$であるから， $ union.big_(i in I) a_i & = 0,\ inter.big_(i in I) a_i & = union.big_(i in I)a_i = 0. $ となる．
 
-:::section.thm
+:::section.theorem
   #### 添字和集合・添字積集合の性質
 
   - $I, b$: 集合
@@ -1047,7 +1047,7 @@ $I = 0$であるとき，${a_i}_(i in I) = 0$であるから， $ union.big_(i i
 
 自然数の集合は具体的に表すと${0, 1, 2, dots}$のことである．これを$bold(N)$と表す．自然数の定義は後に紹介する．ここでは集合で表現することのみ行う．ここでいう$0$は空集合$0$のことである．*後者*とは自然数において$+1$した数である．無限公理は後者の存在を認める公理である．
 
-:::section.def
+:::section.definition
   #### 後者
 
   「$a$の後者」とは， $ suc (a) := n union {n} $
@@ -1057,7 +1057,7 @@ $I = 0$であるとき，${a_i}_(i in I) = 0$であるから， $ union.big_(i i
   $ 0 &.\ 1 & := suc (0) = 0 union {0} = {0} = {{}}.\ 2 & := suc (1) = 1 union {1} = {0, 1} = {{}, {{}}}.\ 3 & := suc (2) = {0, 1, 2} = {{}, {{}}, {{}, {{}}}}.\ 4 & := suc (3) = {0, 1, 2, 3}={{}, {{}}, {{}, {{}}}, {{}, {{}}, {{}, {{}}}}}.\ 5 & := suc (4) = {0, 1, 2, 3, 4}.\ 6 & := suc (5) = {0, 1, 2, 3, 4, 5}.\ 7 & := suc (6) = {0, 1, 2, 3, 4, 5, 6}.\ 8 & := suc (7) = {0, 1, 2, 3, 4, 5, 6, 7}.\ 9 & := suc (8) = {0, 1, 2, 3, 4, 5, 6, 7, 8}.\ $
 :::
 
-:::section.def
+:::section.definition
   #### 無限公理
 
   $ & exists x, 0 in x and forall y (y in x arrow.r y union {y} in x)\ arrow.l.r.double.long & exists x, 0 in x and forall y (y in x arrow.r suc (y) in x). $
@@ -1067,13 +1067,13 @@ $I = 0$であるとき，${a_i}_(i in I) = 0$であるから， $ union.big_(i i
 
 矛盾を生み出すものを集合と認めないための公理が*正則性公理*である．
 
-:::section.axm
+:::section.axiom
   #### 正則性公理
 
   $ forall x != 0 exists y in x, y inter x = 0 $
 :::
 
-:::section.thm
+:::section.theorem
   #### 帰属関係の非反射性
 
   $ forall x, x in.not x $
@@ -1129,7 +1129,7 @@ $I = 0$であるとき，${a_i}_(i in I) = 0$であるから， $ union.big_(i i
 
 *選択公理*は$x$の空集合でない各元から1つ選ぶような写像が存在するという主張である．
 
-:::section.axm
+:::section.axiom
   #### 選択公理
 
   $ forall x exists f in (union.big x)^x forall y in x, y != 0 arrow.r f(y) in y $
@@ -1139,7 +1139,7 @@ $I = 0$であるとき，${a_i}_(i in I) = 0$であるから， $ union.big_(i i
 
 この章ではZFC公理に必要のない公理を他の公理から証明する．
 
-:::section.thm
+:::section.theorem
   #### ZFC公理からの導出
 
   置換公理$arrow.r.double.long$分出公理．

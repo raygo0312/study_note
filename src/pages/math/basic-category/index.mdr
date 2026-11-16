@@ -13,3 +13,8 @@ breadcrumbs:
 
 - [1-1 圏：対象と射，圏の構成](./basic-category/section1-1.html) — pp.11-20
 - [1-2 関手：圏の間の対応とその例](./basic-category/section1-2.html) — pp.20-32
+
+## 補足
+
+- [代数系](./basic-category/algebraic-structures.html)
+- [位相空間](./basic-category/topological-spaces.html)

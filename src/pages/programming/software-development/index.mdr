@@ -1,0 +1,15 @@
+---
+layout: ../../../layouts/BaseLayout.astro
+title: ソフトウェア開発
+breadcrumbs:
+  - href: /index.html
+    label: ホーム
+  - href: /programming.html
+    label: 情報技術
+---
+
+ソフトウェアを作り，保守するための技術を整理する．プログラミング言語の仕組み，資源管理，設計，テスト，開発道具などを，具体的なコードや使いどころとともに扱う．
+
+## 資源管理
+
+- [](./software-development/ownership.html)

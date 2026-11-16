@@ -1,0 +1,25 @@
+---
+layout: ../../../layouts/BaseLayout.astro
+title: 競技プログラミング
+breadcrumbs:
+  - href: /index.html
+    label: ホーム
+  - href: /programming.html
+    label: 情報技術
+---
+
+競技中に必要な情報をすぐ探し，コードを再利用できることを重視して，実装のレシピやコツをまとめる．現在は主にAtCoderとRustを扱う．
+
+## Rustの標準ライブラリと注意点
+
+- [](./integer-overflow.html)
+- [](./vector.html)
+- [](./iterator.html)
+
+## AtCoder Library
+
+- [](./union-find.html)
+
+## よく使う処理
+
+- [](./adjacent-direction-search.html)

@@ -1,0 +1,88 @@
+---
+layout: ../../../layouts/BaseLayout.astro
+title: 補足：代数系
+breadcrumbs:
+  - href: /index.html
+    label: ホーム
+  - href: /math.html
+    label: 数学
+  - href: /math/basic-category.html
+    label: ベーシック圏論
+---
+
+## 群
+
+:::section.definition モノイドと群
+  #### モノイド
+
+  [集合]$M$と写像$dot.op:M times M -> M$の組$(M,dot.op)$が*モノイド*であるとは，次を満たすことをいう．
+
+  - 任意の$a,b,c in M$について，$(a dot.op b) dot.op c = a dot.op (b dot.op c)$．
+  - ある$e in M$が存在し，任意の$a in M$について，$e dot.op a = a = a dot.op e$．
+
+  この$e$を単位元という．
+
+  #### 群
+
+  モノイド$(G,dot.op)$が*群*であるとは，任意の$a in G$に対して，$a dot.op b = e = b dot.op a$を満たす$b in G$が存在することをいう．$b$を$a$の逆元といい，$a^(-1)$と書く．
+
+  さらに任意の$a,b in G$について$a dot.op b = b dot.op a$が成り立つ群を*可換群*という．
+:::
+
+:::section.definition モノイド準同型写像
+  モノイド$(M,dot.op)$からモノイド$(N,star)$への写像$f:M -> N$が*モノイド準同型写像*であるとは，任意の$a,b in M$について，
+
+  $ f(a dot.op b)=f(a) star f(b), quad f(1_M)=1_N $
+
+  が成り立つことをいう．$1_M,1_N$はそれぞれの単位元である．
+:::
+
+:::section.definition 群準同型写像
+  群$(G,dot.op)$から群$(H,star)$への写像$f:G -> H$が*群準同型写像*であるとは，任意の$a,b in G$について，
+
+  $ f(a dot.op b) = f(a) star f(b) $
+
+  が成り立つことをいう．全単射である群準同型写像を*群同型写像*という．
+:::
+
+## 環と体
+
+:::section.definition 環
+  [集合]$R$と二つの演算$+$，$dot.op$の組$(R,+,dot.op)$が*環*であるとは，次を満たすことをいう．ここでは$0$を加法の単位元とする．
+
+  - $(R,+)$は[可換群]である．
+  - $(R,dot.op)$は[モノイド]である．その単位元を$1_R$と書く．
+  - 任意の$a,b,c in R$について，$a dot.op (b+c) = a dot.op b + a dot.op c$，$(a+b) dot.op c = a dot.op c + b dot.op c$．
+
+  任意の$a,b in R$について$a dot.op b = b dot.op a$が成り立つ環を*可換環*という．
+:::
+
+:::section.definition 環準同型写像
+  環$R,S$の間の写像$f:R -> S$が*環準同型写像*であるとは，任意の$a,b in R$について，
+
+  $ f(a+b)=f(a)+f(b), quad f(a dot.op b)=f(a) dot.op f(b), quad f(1_R)=1_S $
+
+  が成り立つことをいう．全単射である環準同型写像を*環同型写像*という．
+:::
+
+:::section.definition 体
+  可換環$k$が*体*であるとは，$0 != 1_k$であり，$0$以外の各元が乗法について逆元をもつことをいう．
+:::
+
+## 線型空間
+
+:::section.definition 線型空間
+  体$k$と，可換群$(V,+)$について，写像$k times V -> V$を与え，$(a,v)$の像を$a v$と書く．任意の$a,b in k$と$u,v in V$について次が成り立つとき，$V$を$k$上の*線型空間*という．
+
+  $ a(u+v)=a u+a v, quad (a+b)v=a v+b v $
+
+  $ (a b)v=a(b v), quad 1_k v=v $
+:::
+
+:::section.definition 線型写像
+  $k$上の線型空間$V,W$の間の写像$f:V -> W$が*線型写像*であるとは，任意の$a,b in k$と$u,v in V$について，
+
+  $ f(a u+b v)=a f(u)+b f(v) $
+
+  が成り立つことをいう．全単射である線型写像を*線型同型写像*という．
+:::

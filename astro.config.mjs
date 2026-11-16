@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { mdr } from 'mdr-compiler';
+import { relativeAssets } from './tools/relative-assets.mjs';
 
 export default defineConfig({
   site: 'https://raygo0312.github.io/study_note',
@@ -13,5 +14,5 @@ export default defineConfig({
   build: {
     format: 'file',
   },
-  integrations: [mdr()],
+  integrations: [mdr(), relativeAssets()],
 });

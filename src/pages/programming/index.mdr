@@ -6,28 +6,24 @@ breadcrumbs:
     label: ホーム
 ---
 
-プログラミング，AI，そのほかの情報技術について学んだことをまとめている．内容に応じて，仕組みの説明，実践的な使い方，再利用できるコードなどを掲載する．
+計算機やネットワークの仕組みから，問題を解くための実装，ソフトウェアの設計まで，情報技術について学んだことをまとめている．目的に応じて，次の目次から読み進められる．
 
-## ネットワーク
+数学的な理論や証明を中心とする内容は[数学](./math.html)にまとめる．
 
-- [](./programming/network.html)：データ量の単位，通信経路，伝送効率を順に学び，ダウンロード時間の問題を解く全5章．
+## 情報技術の基礎
+
+[情報技術の基礎](./programming/fundamentals.html)
+
+計算機，ネットワーク，データベース，情報セキュリティなどの仕組みを学ぶ．IPAの情報処理技術者試験で扱うような知識も，試験区分に限定せず，題材ごとに整理する．
 
 ## 競技プログラミング
 
-競技中に必要な情報をすぐ探し，コードをそのまま利用できることを重視している．現在は主にAtCoderとRustを扱う．
+[競技プログラミング](./programming/competitive-programming.html)
 
-### Rust ライブラリ
+問題を解くためのアルゴリズム，実装のレシピ，よく使う処理や注意点をまとめる．現在は主にAtCoderとRustを扱う．
 
-#### 標準ライブラリ
+## ソフトウェア開発
 
-- [](./programming/integer-overflow.html)
-- [](./programming/vector.html)
-- [](./programming/iterator.html)
+[ソフトウェア開発](./programming/software-development.html)
 
-#### AtCoder Library
-
-- [](./programming/union-find.html)
-
-### よく使う処理
-
-- [](./programming/adjacent-direction-search.html)
+プログラミング言語の仕組み，設計，テスト，開発道具など，ソフトウェアを作り，保守するための技術をまとめる．RAIIなどの資源管理もここで扱う．
