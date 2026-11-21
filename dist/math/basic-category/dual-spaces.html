@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="ja" data-section="math"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>学問の鎖｜補足：線型写像と双対空間</title><link rel="icon" type="image/png" href="../../favicon/icon.png"><link rel="stylesheet" href="../../css/main.css"><script>
+        window.MathJax = {
+          loader: {
+            load: ["[tex]/physics", "[XyJax]/xypic.js", "[tex]/bussproofs"],
+            paths: { XyJax: "https://cdn.jsdelivr.net/gh/sonoisa/XyJax-v3@3.0.1/build/" }
+          },
+          startup: {
+            typeset: false,
+            pageReady: () => MathJax.startup.defaultPageReady().then(() => MathJax.typesetPromise())
+          },
+          tex: {
+            tags: "ams",
+            packages: {
+              "[+]": ["physics", "xypic", "bussproofs"]
+            },
+            macros: {
+              Ab: "\\mathbf{Ab}",
+              CAT: "\\mathbf{CAT}",
+              CRing: "\\mathbf{CRing}",
+              Grp: "\\mathbf{Grp}",
+              Hom: "\\operatorname{Hom}",
+              Mon: "\\mathbf{Mon}",
+              Ring: "\\mathbf{Ring}",
+              Set: "\\mathbf{Set}",
+              Top: "\\mathbf{Top}",
+              Vect: "\\mathbf{Vect}",
+              abs: ["\\left|#1\\right|", 1],
+              coloneq: [":="],
+              compose: ["\\circ"],
+              entail: ["\\vDash"],
+              ob: "\\mathrm{ob}",
+              prove: ["\\vdash"],
+              xor: ["\\veebar"]
+            }
+          },
+          chtml: {
+            scale: 1,
+            mtextInheritFont: true
+          }
+        };
+      </script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head> <body> <header> <div class="header-main"> <div class="header-title"> <img src="../../favicon/title.svg" alt="学問の鎖のロゴ" id="logo"> <h1>補足：線型写像と双対空間</h1> </div> </div> <div class="header-sticky-bar"> <nav aria-label="パンくず">  <a href="../../index.html">ホーム</a> /  <a href="../../math.html">数学</a> /  <a href="../basic-category.html">ベーシック圏論</a> /  </nav>  <input type="checkbox" id="header-menu-toggle" class="header-menu-toggle"> <label for="header-menu-toggle" class="header-menu-btn" aria-label="メニューを開く"> <span></span><span></span><span></span> </label>  </div> <div class="header-tools" aria-label="ページツール"> <details name="page-tools"> <summary>目次</summary> <nav class="header-details-content" aria-label="目次"> <ul> <li> <a href="#線型写像を集めた線型空間" class="tocLink">線型写像を集めた線型空間</a>  </li><li> <a href="#線型汎関数と双対空間" class="tocLink">線型汎関数と双対空間</a>  </li><li> <a href="#合成で定まる双対写像" class="tocLink">合成で定まる双対写像</a>  </li> </ul> </nav> </details> <details name="page-tools"> <summary>定義される用語</summary> <nav class="header-details-content" aria-label="用語"> <a href="#define0" class="tocLink">線型汎関数</a>  <a href="#define1" class="tocLink">双対空間</a>  <a href="#define2" class="tocLink">双対写像</a>  </nav> </details>  </div> <div class="reading-progress" aria-hidden="true"></div> </header> <main>  <h2 id="線型写像を集めた線型空間">線型写像を集めた線型空間</h2> <ul> <li>\(k\)：<a href="./algebraic-structures.html#define10">体</a></li> <li>\(V\)：\(k\)上の<a href="./algebraic-structures.html#define11">線型空間</a></li> <li>\(W\)：\(k\)上の線型空間</li> </ul> <p>\(V\)から\(W\)への<a href="./algebraic-structures.html#define12">線型写像</a>全体を\(\Hom(V, W)\)と書く．線型写像\(f, g\)と\(c \in k\)に対して，和とスカラー倍を，各\(v \in V\)について次のように定める．</p> <p>\[(f + g)(v) = f(v) + g(v), \quad (c f)(v) = c f(v)\]</p> <p>この和とスカラー倍も線型写像なので，\(\Hom(V, W)\)自身が\(k\)上の線型空間になる．零元はすべての\(v\)を\(W\)の零ベクトルへ送る写像である．</p> <h2 id="線型汎関数と双対空間">線型汎関数と双対空間</h2> <p>体\(k\)は自分自身の上の線型空間でもある．\(V\)から\(k\)への線型写像は，ベクトルを一つのスカラーに対応させる．</p> <section class="definition" data-label="線型汎関数と双対空間"> <p> \(V \rightarrow k\)の線型写像を<dfn id="define0">線型汎関数</dfn>という．線型汎関数全体の線型空間を\(V\)の<dfn id="define1">双対空間</dfn>といい，\(V^* = \Hom(V, k)\)と書く．</p> </section> <section class="example" data-label="座標を取り出す"> <p> \(V = \mathbb&#123;R&#125;^2\)のとき，\(p(x, y) = x\)と定めると\(p: V \rightarrow \mathbb&#123;R&#125;\)は線型汎関数である．また，\(q(x, y) = y\)も線型汎関数であり，任意の実数\(a, b\)について\(a p + b q\)は\((x, y) \mapsto a x + b y\)を与える．</p> </section> <p>有限次元空間では，基底を一つ選ぶと，対応する座標を取り出す線型汎関数が双対空間の基底になる．双対空間の元はベクトルそのものではなく，ベクトルを入力に取る線型写像である．</p> <h2 id="合成で定まる双対写像">合成で定まる双対写像</h2> <section class="definition" data-label="双対写像"> <ul> <li>\(f: V \rightarrow W\)：線型写像</li> <li>\(\lambda: W \rightarrow k\)：線型汎関数</li> </ul> <p> 合成\(\lambda \compose f: V \rightarrow k\)も線型汎関数である．\(\lambda\)を\(\lambda \compose f\)に写す線型写像\(f^*: W^* \rightarrow V^*\)を\(f\)の<dfn id="define2">双対写像</dfn>という．</p> <p> \[f^*(\lambda) = \lambda \compose f\]</p> </section> <p>まず\(f\)で\(V\)から\(W\)に移し，次に\(\lambda\)でスカラーを得る．そのため，元の\(f\)と双対写像\(f^*\)は逆向きになる．双対写像は逆写像を意味せず，\(f\)が可逆でなくても定まる．</p> <section class="example" data-label="座標への合成"> <p> \(f: \mathbb&#123;R&#125;^2 \rightarrow \mathbb&#123;R&#125;\)を\(f(x, y) = x + y\)とする．\(\lambda: \mathbb&#123;R&#125; \rightarrow \mathbb&#123;R&#125;\)を\(\lambda(t) = 2t\)とすると，\(f^*(\lambda)(x, y) = 2(x + y)\)である．</p> </section> <p>\(f: U \rightarrow V\)，\(g: V \rightarrow W\)について，\((g \compose f)^* = f^* \compose g^*\)であり，恒等写像の双対写像は恒等写像である．</p>  </main> <footer>Copyright © raygo All Rights Reserved since 2016.</footer>       <script type="module">const updateProgress = () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+  document.documentElement.style.setProperty("--reading-progress", String(Math.min(1, Math.max(0, ratio))));
+};
+
+updateProgress();
+window.addEventListener("scroll", updateProgress, { passive: true });
+window.addEventListener("resize", updateProgress);
+</script> <script type="module">// The mobile header sticks with a negative top offset so that the title block
+// scrolls out of view and only the breadcrumb bar stays pinned. The offset is
+// the title's height, which varies with the title text, so it is measured here.
+// The "is-stuck" class marks the state where the bar has reached the top edge,
+// which is what turns the header background translucent.
+// --header-height feeds --scroll-offset, so anchor targets land below the
+// pinned header instead of underneath it.
+const header = document.querySelector("header");
+const bar = document.querySelector(".header-sticky-bar");
+
+if (header && bar) {
+  let titleHeight = 0;
+
+  const updateStuck = () => {
+    header.classList.toggle("is-stuck", window.scrollY > titleHeight);
+  };
+
+  const updateOffset = () => {
+    // Both rects shift together while stuck, so this distance stays correct.
+    const offset = bar.getBoundingClientRect().top - header.getBoundingClientRect().top;
+    titleHeight = Math.max(0, Math.round(offset));
+    document.documentElement.style.setProperty("--header-title-height", `${titleHeight}px`);
+    document.documentElement.style.setProperty("--header-height", `${Math.round(header.offsetHeight)}px`);
+    updateStuck();
+  };
+
+  updateOffset();
+  window.addEventListener("scroll", updateStuck, { passive: true });
+  window.addEventListener("resize", updateOffset);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateOffset);
+  }
+}
+</script>  </body> </html>

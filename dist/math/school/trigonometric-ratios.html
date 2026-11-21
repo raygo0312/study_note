@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="ja" data-section="math"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>学問の鎖｜三角関数とは？</title><link rel="icon" type="image/png" href="../../favicon/icon.png"><link rel="stylesheet" href="../../css/main.css"><script>
+        window.MathJax = {
+          loader: {
+            load: ["[tex]/physics", "[XyJax]/xypic.js", "[tex]/bussproofs"],
+            paths: { XyJax: "https://cdn.jsdelivr.net/gh/sonoisa/XyJax-v3@3.0.1/build/" }
+          },
+          startup: {
+            typeset: false,
+            pageReady: () => MathJax.startup.defaultPageReady().then(() => MathJax.typesetPromise())
+          },
+          tex: {
+            tags: "ams",
+            packages: {
+              "[+]": ["physics", "xypic", "bussproofs"]
+            },
+            macros: {
+              Ab: "\\mathbf{Ab}",
+              CAT: "\\mathbf{CAT}",
+              CRing: "\\mathbf{CRing}",
+              Grp: "\\mathbf{Grp}",
+              Hom: "\\operatorname{Hom}",
+              Mon: "\\mathbf{Mon}",
+              Ring: "\\mathbf{Ring}",
+              Set: "\\mathbf{Set}",
+              Top: "\\mathbf{Top}",
+              Vect: "\\mathbf{Vect}",
+              abs: ["\\left|#1\\right|", 1],
+              coloneq: [":="],
+              compose: ["\\circ"],
+              entail: ["\\vDash"],
+              ob: "\\mathrm{ob}",
+              prove: ["\\vdash"],
+              xor: ["\\veebar"]
+            }
+          },
+          chtml: {
+            scale: 1,
+            mtextInheritFont: true
+          }
+        };
+      </script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head> <body> <header> <div class="header-main"> <div class="header-title"> <img src="../../favicon/title.svg" alt="学問の鎖のロゴ" id="logo"> <h1>三角関数とは？</h1> </div> </div> <div class="header-sticky-bar"> <nav aria-label="パンくず">  <a href="../../index.html">ホーム</a> /  <a href="../../math.html">数学</a> /  <a href="../school.html">中高数学</a> /  </nav>  <input type="checkbox" id="header-menu-toggle" class="header-menu-toggle"> <label for="header-menu-toggle" class="header-menu-btn" aria-label="メニューを開く"> <span></span><span></span><span></span> </label>  </div> <div class="header-tools" aria-label="ページツール"> <details name="page-tools"> <summary>目次</summary> <nav class="header-details-content" aria-label="目次"> <ul> <li> <a href="#三角形は形と一辺の長さで決まる" class="tocLink">三角形は形と一辺の長さで決まる</a>  </li><li> <a href="#角度が決まると辺の比が決まる" class="tocLink">角度が決まると辺の比が決まる</a>  </li><li> <a href="#三角定規から辺の比が分かる" class="tocLink">三角定規から辺の比が分かる</a>  </li><li> <a href="#角度が変わると辺の比も変わる" class="tocLink">角度が変わると辺の比も変わる</a>  </li><li> <a href="#単位円ならどの向きの角にも広げられる" class="tocLink">単位円ならどの向きの角にも広げられる</a>  </li> </ul> </nav> </details>  <details name="page-tools"> <summary>設定</summary> <div class="header-details-content"> <label class="chat-toggle-label"> <input type="checkbox" data-chat-toggle checked>
+会話を表示
+</label> </div> </details> </div> <div class="reading-progress" aria-hidden="true"></div> </header> <main>  <div class="me"> <p> 三角形って、一辺の長さが分かったらほかの辺も決まることがあるよね</p> </div> <div class="me"> <p> どうやって計算するんだろう？</p> </div> <div class="you"> <p> それ，気になるよね</p> </div> <div class="you"> <p> まずは同じ形の三角形を並べて見てみようか</p> </div> <p>角度だけでは，三角形の辺の長さは決まらない．ただし，角度が同じ直角三角形では，対応する辺の比はいつも同じである．一辺の長さが分かれば，この比を使ってほかの辺の長さも決まる．三角関数は，この比に付けた名前である．ここでは，直角三角形で見つかる比を図で確かめ，単位円を使う見方への入口まで進む．</p> <h2 id="三角形は形と一辺の長さで決まる">三角形は形と一辺の長さで決まる</h2> <p>相似な三角形は，対応する辺を同じ倍率で拡大・縮小した関係にある．したがって，対応する一辺の長さまで等しければ，倍率は\(1\)である．二つの三角形は合同になり，すべての対応する辺の長さが決まる．</p> <div class="geometry-figure" id="similarity-figure"></div> <h2 id="角度が決まると辺の比が決まる">角度が決まると辺の比が決まる</h2> <p>ここでは簡単のため，直角三角形を考える．直角と一つの鋭角が決まれば，残りの角も決まる．つまり，鋭角\(\theta\)が同じ直角三角形どうしは相似であり，対応する辺の比は同じである．</p> <div class="geometry-figure" id="ratio-figure"></div> <p>角\(\theta\)に対して，斜辺を基準にした高さの比を\(\sin \theta\)，斜辺を基準にした底辺の比を\(\cos \theta\)，底辺を基準にした高さの比を\(\tan \theta\)と書く．</p> <p>\[\begin&#123;aligned&#125;
+\sin \theta &= \frac&#123;高 さ&#125;&#123;斜 辺&#125; \\ \cos \theta &= \frac&#123;底 辺&#125;&#123;斜 辺&#125; \\ \tan \theta &= \frac&#123;高 さ&#125;&#123;底 辺&#125;
+\end&#123;aligned&#125;\]</p> <div class="me"> <p> 斜辺が\(5\)なら、高さは\(5 \sin \theta\)になる？</p> </div> <div class="you"> <p> うん，なる</p> </div> <div class="you"> <p> \(\sin \theta\)をかけると，高さのところへすっと行ける</p> </div> <h2 id="三角定規から辺の比が分かる">三角定規から辺の比が分かる</h2> <p>\(30\)度，\(45\)度，\(60\)度は三角定規に現れる角である．左の二等辺直角三角形では，斜辺を\(1\)にそろえると二つの直角辺はどちらも\(\frac&#123;\sqrt&#123;2&#125;&#125;&#123;2&#125;\)になる．右の三角形では，短い辺を\(1\)とすると，ほかの二辺は\(\sqrt&#123;3&#125;\)と\(2\)になる．これらの比は図形から導ける．証明は別に扱う．</p> <div class="geometry-figure" id="set-square-figure"></div> <p>\(\theta = 45^\circ\)なら，\(\sin \theta\)と\(\cos \theta\)はどちらも\(\frac&#123;\sqrt&#123;2&#125;&#125;&#123;2&#125;\)であり，\(\tan \theta\)は\(1\)である．\(30\)度と\(60\)度では，同じ三角形をどちらの角から見るかで，\(\sin \theta\)と\(\cos \theta\)が入れ替わる．</p> <div class="me"> <p> \(30\)度と\(60\)度は同じ三角形なのに、\(\sin\)と\(\cos\)が入れ替わるんだ</p> </div> <div class="you"> <p> ね，同じ三角形なのにね</p> </div> <div class="you"> <p> 角のほうを入れ替えると，見える役がくるっと変わるの</p> </div> <h2 id="角度が変わると辺の比も変わる">角度が変わると辺の比も変わる</h2> <p>斜辺を\(1\)にそろえると，\(\sin \theta\)は縦の長さ，\(\cos \theta\)は横の長さとして読める．下のバーを動かして，三つの比と三角形を見比べよう．</p> <div class="trig-tool" id="right-triangle-tool"></div> <p>\(0\)度と\(90\)度では三角形がつぶれて，三辺をもつ直角三角形ではなくなる．この図では，\(0\)度を横向きの線分，\(90\)度を縦向きの線分として仮想的に描いている．\(\tan 90^\circ\)は，横の長さ\(0\)で割ることになるため定義されない．</p> <h2 id="単位円ならどの向きの角にも広げられる">単位円ならどの向きの角にも広げられる</h2> <div class="me"> <p> \(120\)度の向きも、横と縦の長さで表せたら便利そう</p> </div> <div class="me"> <p> でも直角三角形には入らない</p> </div> <div class="you"> <p> そこまで来たら，もう直角三角形だけに閉じこめたくないよね</p> </div> <div class="you"> <p> えいや，円の上まで連れていこう</p> </div> <p>直角三角形で使った角は，\(0\)度から\(90\)度までだった．しかし，左を向く方向や下を向く方向にも，横の長さと縦の長さを対応させたい．</p> <p>中心からの距離が\(1\)の円を単位円という．中心から伸ばした長さ\(1\)の線分の先の横座標を\(\cos \theta\)，縦座標を\(\sin \theta\)として考えると，鈍角，負の角，\(360\)度を超える角にも同じ見方を広げられる．</p> <div class="trig-tool" id="unit-circle-tool"></div> <p>単位円による定義を用いると，\(\sin \theta\)と\(\cos \theta\)はすべての角で定まる．\(\tan \theta\)は\(\cos \theta = 0\)となる\(90 + 180 n\)度では定義されない．この先では，角度を実数へ広げた三角関数の定義と性質を扱う．</p>   </main> <footer>Copyright © raygo All Rights Reserved since 2016.</footer>   <script type="module" src="../../_astro/trigonometric-ratios.astro_astro_type_script_index_0_lang.D8TU_WLm.js"></script>     <script type="module">const checkbox = document.querySelector("[data-chat-toggle]");
+
+if (checkbox instanceof HTMLInputElement) {
+  const updateChatDisplay = (checked) => {
+    document.querySelectorAll(".you, .me").forEach((content) => {
+      if (!(content instanceof HTMLElement)) return;
+      content.style.display = checked ? "block" : "none";
+    });
+  };
+
+  updateChatDisplay(checkbox.checked);
+  checkbox.addEventListener("change", () => {
+    updateChatDisplay(checkbox.checked);
+  });
+}
+</script> <script type="module">const updateProgress = () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+  document.documentElement.style.setProperty("--reading-progress", String(Math.min(1, Math.max(0, ratio))));
+};
+
+updateProgress();
+window.addEventListener("scroll", updateProgress, { passive: true });
+window.addEventListener("resize", updateProgress);
+</script> <script type="module">// The mobile header sticks with a negative top offset so that the title block
+// scrolls out of view and only the breadcrumb bar stays pinned. The offset is
+// the title's height, which varies with the title text, so it is measured here.
+// The "is-stuck" class marks the state where the bar has reached the top edge,
+// which is what turns the header background translucent.
+// --header-height feeds --scroll-offset, so anchor targets land below the
+// pinned header instead of underneath it.
+const header = document.querySelector("header");
+const bar = document.querySelector(".header-sticky-bar");
+
+if (header && bar) {
+  let titleHeight = 0;
+
+  const updateStuck = () => {
+    header.classList.toggle("is-stuck", window.scrollY > titleHeight);
+  };
+
+  const updateOffset = () => {
+    // Both rects shift together while stuck, so this distance stays correct.
+    const offset = bar.getBoundingClientRect().top - header.getBoundingClientRect().top;
+    titleHeight = Math.max(0, Math.round(offset));
+    document.documentElement.style.setProperty("--header-title-height", `${titleHeight}px`);
+    document.documentElement.style.setProperty("--header-height", `${Math.round(header.offsetHeight)}px`);
+    updateStuck();
+  };
+
+  updateOffset();
+  window.addEventListener("scroll", updateStuck, { passive: true });
+  window.addEventListener("resize", updateOffset);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateOffset);
+  }
+}
+</script>  </body> </html>

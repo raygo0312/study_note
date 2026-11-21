@@ -4,6 +4,7 @@ const { fileURLToPath, pathToFileURL } = require('node:url');
 const { findMdrFiles } = require('./project-compiler');
 const { compile, escapeHtml, parseSource, render, restoreMath } = require('./compiler');
 const { highlightCodeBlocks } = require('./code-highlight');
+const { renderTypstBlocks } = require('./typst-diagrams');
 const {
   PROTECTED_MATH_ASTERISK, PROTECTED_MATH_CLOSE_BRACKET,
   PROTECTED_MATH_OPEN_BRACKET, transformMathLine,
@@ -88,9 +89,15 @@ function escapeAstroStaticHtml(html) {
   return html.replaceAll('{', '&#123;').replaceAll('}', '&#125;');
 }
 
-function createGeneratedPage({ sourcePath, generatedPath, html, attributes }) {
+function createGeneratedPage({ sourcePath, generatedPath, html, attributes, assets = [] }) {
   const imports = [];
-  const staticHtml = escapeAstroStaticHtml(html);
+  let staticHtml = escapeAstroStaticHtml(html);
+  assets.forEach(({ marker, file }, index) => {
+    let relative = path.relative(path.dirname(generatedPath), file).replaceAll(path.sep, '/');
+    if (!relative.startsWith('.')) relative = `./${relative}`;
+    imports.push(`import typstImage${index} from ${JSON.stringify(`${relative}?url`)};`);
+    staticHtml = staticHtml.replace(`src="${marker}"`, `src={typstImage${index}}`);
+  });
   let pageTemplate = staticHtml;
   if (attributes.layout) {
     const layoutPath = path.resolve(path.dirname(sourcePath), attributes.layout);
@@ -177,11 +184,13 @@ async function generatePages(root, pagesDirectory, codeTheme) {
       pageTitles: relativizePageTitles(pageTitles, routeFilePath(pattern)),
     };
     const ast = parseSource(body);
+    const { images, assets } = await renderTypstBlocks(root, ast, path.join(generatedRoot, 'typst-assets'));
+    renderOptions.typstImages = images;
     renderOptions.highlightedCode = await highlightCodeBlocks(ast, { theme: codeTheme });
     const html = restoreMath(render(ast, renderOptions));
     fs.mkdirSync(path.dirname(generatedPath), { recursive: true });
     fs.writeFileSync(generatedPath, createGeneratedPage({
-      sourcePath, generatedPath, html, attributes,
+      sourcePath, generatedPath, html, attributes, assets,
     }));
     generated.push({ pattern, entrypoint: generatedPath });
   }

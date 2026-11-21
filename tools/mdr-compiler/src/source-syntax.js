@@ -1,6 +1,12 @@
 const CODE_FENCE_OPEN_PATTERN = /^[ \t]*```(.*)$/;
 const CODE_FENCE_CLOSE_PATTERN = /^[ \t]*```[ \t]*$/;
 
+function matchTypstFence(line, indent = null) {
+  if (indent !== null) return line === `${indent}:::` || line.trimEnd() === `${indent}:::`;
+  const match = /^([ \t]*):::\.typst(?:[ \t]+\((.*)\))?[ \t]*$/.exec(line);
+  return match ? { indent: match[1], alt: match[2] || '' } : null;
+}
+
 function matchCodeFence(line, inFence = false) {
   if (inFence) {
     return CODE_FENCE_CLOSE_PATTERN.test(line)
@@ -25,4 +31,4 @@ function splitSourceLines(source) {
   return lines;
 }
 
-module.exports = { matchCodeFence, splitSourceLines };
+module.exports = { matchCodeFence, matchTypstFence, splitSourceLines };

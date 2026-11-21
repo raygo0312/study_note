@@ -1,4 +1,13 @@
 /* Shared, code-authored teaching diagrams. Theme tokens come from main.css. */
+.typst-diagram {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  zoom: 1.333333;
+  height: auto;
+  margin: 1rem auto;
+}
+
 .concept-diagram {
   margin: 1.5rem 0;
   border: 1px solid var(--color-border);
@@ -122,4 +131,247 @@
 
 .mermaid p {
   text-indent: 0;
+}
+
+/* Interactive geometry for the middle and high-school mathematics pages. */
+.geometry-figure,
+.trig-tool {
+  margin: 1.5rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  padding: 1rem;
+  background: var(--color-surface-sunken);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-ui);
+}
+
+.geometry-svg {
+  display: block;
+  width: min(100%, 480px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.geometry-with-math {
+  position: relative;
+  width: min(100%, 480px);
+  margin: 0 auto;
+}
+
+.geometry-with-math .geometry-svg {
+  width: 100%;
+}
+
+.geometry-math-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.geometry-math-label {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.geometry-cos-math { color: #155b82; }
+.geometry-sin-math { color: #9d3d5d; }
+.geometry-hypotenuse-math { color: #526576; }
+
+.geometry-figure.construction-figure {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 1rem;
+  padding-top: 2.5rem;
+  cursor: pointer;
+}
+
+.construction-playback-icon {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.75rem;
+  color: var(--color-heading);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.construction-figure .geometry-svg {
+  width: 100%;
+}
+
+.construction-steps {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 2rem;
+  color: var(--color-text-muted);
+}
+
+.construction-steps li {
+  padding: 0.25rem 0;
+}
+
+.construction-steps li.is-active {
+  color: var(--color-heading);
+  font-weight: 700;
+}
+
+.geometry-triangle {
+  fill: rgb(from var(--color-brand) r g b / 0.12);
+  stroke: var(--color-brand);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.geometry-construction {
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.geometry-construction-triangle {
+  fill: rgb(from var(--color-brand) r g b / 0.12);
+  stroke: var(--color-brand);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.geometry-length-marker {
+  fill: var(--color-accent-strong);
+  stroke: var(--color-accent-strong);
+}
+
+.geometry-dimension-line,
+.geometry-dimension-tick {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.geometry-dimension-label {
+  fill: var(--color-accent-strong);
+  font-size: 17px;
+  font-style: italic;
+  text-anchor: middle;
+}
+
+.geometry-base,
+.geometry-cos {
+  stroke: #2779a7;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.geometry-sin {
+  stroke: #c15d7c;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.geometry-hypotenuse {
+  stroke: #526576;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.geometry-right-angle,
+.geometry-angle {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+
+.geometry-axis,
+.geometry-projection {
+  stroke: var(--color-text-muted);
+  stroke-width: 2;
+}
+
+.geometry-projection {
+  stroke-dasharray: 5 5;
+}
+
+.geometry-circle {
+  fill: rgb(from var(--color-brand) r g b / 0.06);
+  stroke: var(--color-brand);
+  stroke-width: 2.5;
+}
+
+.geometry-point {
+  fill: var(--color-accent-strong);
+}
+
+.geometry-cos-point {
+  fill: #2779a7;
+}
+
+.geometry-sin-point {
+  fill: #c15d7c;
+}
+
+.geometry-label,
+.geometry-angle-label {
+  fill: var(--color-text);
+  font-size: 16px;
+  text-anchor: middle;
+}
+
+.geometry-sin-label { fill: #9d3d5d; }
+.geometry-cos-label { fill: #155b82; }
+.geometry-hypotenuse-label { fill: #526576; }
+
+@media (max-width: 700px) {
+  .geometry-figure.construction-figure {
+    grid-template-columns: 1fr;
+  }
+}
+
+.trig-controls label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--color-heading);
+  font-weight: 700;
+}
+
+.trig-controls {
+  margin-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.9rem;
+}
+
+.trig-controls input { width: 100%; }
+
+.trig-controls output {
+  min-width: 4.5rem;
+  text-align: right;
+}
+
+.trig-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.trig-result {
+  display: grid;
+  gap: 0.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  padding: 0.65rem;
+  background: var(--color-surface);
+}
+
+.trig-result span { color: var(--color-text-muted); }
+.trig-result output { font-weight: 700; }
+
+@media (max-width: 540px) {
+  .trig-results { grid-template-columns: 1fr; }
+  .trig-controls label { grid-template-columns: auto 1fr; }
+  .trig-controls output { grid-column: 2; }
 }

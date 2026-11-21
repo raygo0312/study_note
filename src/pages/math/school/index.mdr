@@ -1,0 +1,15 @@
+---
+layout: ../../../layouts/BaseLayout.astro
+title: 中高数学
+breadcrumbs:
+  - href: /index.html
+    label: ホーム
+  - href: /math.html
+    label: 数学
+---
+
+中学校・高等学校で学ぶ数学を，必要なところからたどる．小学校段階の内容も，理解に必要なときは前提として扱う．
+
+## 三角関数
+
+- [三角関数とは？](./school/trigonometric-ratios.html)

@@ -361,6 +361,7 @@ h1 {
 
 h2 {
   margin: 3rem 0 1rem;
+  margin-left: -15px;
   border-left: thick solid var(--color-heading);
   border-radius: 0;
   padding: 0.2em 0.5em 0.2em 10px;
@@ -440,6 +441,30 @@ main> :is(ul, ol)>li::marker {
 
 main>h2:first-child {
   margin-top: 0.25rem;
+}
+
+.chuko-math-card {
+  display: grid;
+  margin: 0.35rem 0 1.5rem;
+  border: 1px solid var(--color-heading);
+  border-radius: var(--radius-card);
+  padding: 1.15rem 1.35rem;
+  background: var(--color-surface);
+  box-shadow: none;
+  text-align: center;
+  text-decoration: none;
+}
+
+.chuko-math-card:hover {
+  border-color: var(--color-brand);
+  background: var(--color-surface-sunken);
+}
+
+.chuko-math-card-title {
+  color: var(--color-heading);
+  font-family: var(--font-ui);
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
 hr {

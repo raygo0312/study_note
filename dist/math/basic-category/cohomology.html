@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="ja" data-section="math"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>学問の鎖｜補足：コホモロジー群</title><link rel="icon" type="image/png" href="../../favicon/icon.png"><link rel="stylesheet" href="../../css/main.css"><script>
+        window.MathJax = {
+          loader: {
+            load: ["[tex]/physics", "[XyJax]/xypic.js", "[tex]/bussproofs"],
+            paths: { XyJax: "https://cdn.jsdelivr.net/gh/sonoisa/XyJax-v3@3.0.1/build/" }
+          },
+          startup: {
+            typeset: false,
+            pageReady: () => MathJax.startup.defaultPageReady().then(() => MathJax.typesetPromise())
+          },
+          tex: {
+            tags: "ams",
+            packages: {
+              "[+]": ["physics", "xypic", "bussproofs"]
+            },
+            macros: {
+              Ab: "\\mathbf{Ab}",
+              CAT: "\\mathbf{CAT}",
+              CRing: "\\mathbf{CRing}",
+              Grp: "\\mathbf{Grp}",
+              Hom: "\\operatorname{Hom}",
+              Mon: "\\mathbf{Mon}",
+              Ring: "\\mathbf{Ring}",
+              Set: "\\mathbf{Set}",
+              Top: "\\mathbf{Top}",
+              Vect: "\\mathbf{Vect}",
+              abs: ["\\left|#1\\right|", 1],
+              coloneq: [":="],
+              compose: ["\\circ"],
+              entail: ["\\vDash"],
+              ob: "\\mathrm{ob}",
+              prove: ["\\vdash"],
+              xor: ["\\veebar"]
+            }
+          },
+          chtml: {
+            scale: 1,
+            mtextInheritFont: true
+          }
+        };
+      </script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head> <body> <header> <div class="header-main"> <div class="header-title"> <img src="../../favicon/title.svg" alt="学問の鎖のロゴ" id="logo"> <h1>補足：コホモロジー群</h1> </div> </div> <div class="header-sticky-bar"> <nav aria-label="パンくず">  <a href="../../index.html">ホーム</a> /  <a href="../../math.html">数学</a> /  <a href="../basic-category.html">ベーシック圏論</a> /  </nav>  <input type="checkbox" id="header-menu-toggle" class="header-menu-toggle"> <label for="header-menu-toggle" class="header-menu-btn" aria-label="メニューを開く"> <span></span><span></span><span></span> </label>  </div> <div class="header-tools" aria-label="ページツール"> <details name="page-tools"> <summary>目次</summary> <nav class="header-details-content" aria-label="目次"> <ul> <li> <a href="#チェインから値を読み取る" class="tocLink">チェインから値を読み取る</a>  </li><li> <a href="#余境界とコホモロジー" class="tocLink">余境界とコホモロジー</a>  </li><li> <a href="#連続写像による引き戻し" class="tocLink">連続写像による引き戻し</a>  </li> </ul> </nav> </details> <details name="page-tools"> <summary>定義される用語</summary> <nav class="header-details-content" aria-label="用語"> <a href="#define0" class="tocLink">コチェイン</a>  <a href="#define1" class="tocLink">余境界</a>  <a href="#define2" class="tocLink">コホモロジー群</a>  </nav> </details>  </div> <div class="reading-progress" aria-hidden="true"></div> </header> <main>  <h2 id="チェインから値を読み取る">チェインから値を読み取る</h2> <p><a href="./algebraic-topology.html#define8">ホモロジー群</a>では，空間\(X\)の特異\(n\)単体の整数係数の形式的な和を集めて可換群\(C_n(X)\)を作り，境界\(\partial_n: C_n(X) \rightarrow C_&#123;n - 1&#125;(X)\)を考えた．コホモロジーでは，チェインを入力とし，固定した可換群の元を値に取る準同型写像を使う．</p> <section class="definition" data-label="コチェイン"> <ul> <li>\(X\)：<a href="./topological-spaces.html#define1">位相空間</a></li> <li>\(A\)：<a href="./algebraic-structures.html#define2">可換群</a></li> <li>\(n\)：非負整数</li> </ul> <p> <a href="./algebraic-structures.html#define4">群準同型写像</a>\(C_n(X) \rightarrow A\)を\(n\)次<dfn id="define0">コチェイン</dfn>という．その全体を\(C^n(X; A) = \Hom(C_n(X), A)\)と書く．</p> </section> <p>コチェインの和は，入力するチェインごとに\(A\)の中で足して定める．これによって\(C^n(X; A)\)は可換群になる．例えば\(A = \mathbb&#123;Z&#125;\)なら，\(0\)次コチェインは各点に整数を割り当てる．連続である必要はない．</p> <h2 id="余境界とコホモロジー">余境界とコホモロジー</h2> <section class="definition" data-label="余境界"> <p> \(\varphi \in C^n(X; A)\)に対し，\(\delta^n(\varphi) = \varphi \compose \partial_&#123;n + 1&#125;\)と定める．これによって得られる準同型写像\(\delta^n: C^n(X; A) \rightarrow C^&#123;n + 1&#125;(X; A)\)を<dfn id="define1">余境界</dfn>という．</p> </section> <p>\((n + 1)\)次チェインの境界は\(n\)次チェインなので，それに\(\varphi\)を適用できる．境界の境界が\(0\)であることから，連続する二つの余境界の合成も\(0\)になる．</p> <p>\[\delta^&#123;n + 1&#125; \compose \delta^n = 0\]</p> <section class="definition" data-label="コホモロジー群"> <p> \(\ker \delta^n\)の元を\(n\)次コサイクル，前の次数からの余境界\(\operatorname&#123;im&#125; \delta^&#123;n - 1&#125;\)の元を\(n\)次コバウンダリーという．\(n = 0\)では後者を零群とする．</p> <p> 剰余群\(H^n(X; A) = \frac&#123;\ker \delta^n&#125;&#123;\operatorname&#123;im&#125; \delta^&#123;n - 1&#125;&#125;\)を，\(A\)係数の\(n\)次<dfn id="define2">コホモロジー群</dfn>という．\(A = \mathbb&#123;Z&#125;\)の場合は\(H^n(X)\)とも書く．</p> </section> <p>コサイクル同士の差がコバウンダリーであるとき，二つは同じコホモロジー類を表す．商を取れるのは，余境界の合成が\(0\)なので，コバウンダリーが必ずコサイクルになるためである．</p> <h2 id="連続写像による引き戻し">連続写像による引き戻し</h2> <p>連続写像\(f: X \rightarrow Y\)は，特異単体を\(f\)と合成して，チェインを\(X\)から\(Y\)へ送る準同型写像を定める．これを\(f_*: C_n(X) \rightarrow C_n(Y)\)と書く．</p> <p>\(Y\)のコチェイン\(\varphi: C_n(Y) \rightarrow A\)について，合成\(\varphi \compose f_*: C_n(X) \rightarrow A\)は\(X\)のコチェインである．この操作は余境界と両立し，コホモロジー類の間の準同型写像\(f^*: H^n(Y; A) \rightarrow H^n(X; A)\)を定める．</p> <p>チェインを先に\(f_*\)で移してから\(\varphi\)を適用するので，\(f^*\)の向きは\(f\)と逆になる．\(A\)を固定すると，\(X \mapsto H^n(X; A)\)は\(\Top\)から\(\Ab\)への反変関手になる．</p>  </main> <footer>Copyright © raygo All Rights Reserved since 2016.</footer>       <script type="module">const updateProgress = () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+  document.documentElement.style.setProperty("--reading-progress", String(Math.min(1, Math.max(0, ratio))));
+};
+
+updateProgress();
+window.addEventListener("scroll", updateProgress, { passive: true });
+window.addEventListener("resize", updateProgress);
+</script> <script type="module">// The mobile header sticks with a negative top offset so that the title block
+// scrolls out of view and only the breadcrumb bar stays pinned. The offset is
+// the title's height, which varies with the title text, so it is measured here.
+// The "is-stuck" class marks the state where the bar has reached the top edge,
+// which is what turns the header background translucent.
+// --header-height feeds --scroll-offset, so anchor targets land below the
+// pinned header instead of underneath it.
+const header = document.querySelector("header");
+const bar = document.querySelector(".header-sticky-bar");
+
+if (header && bar) {
+  let titleHeight = 0;
+
+  const updateStuck = () => {
+    header.classList.toggle("is-stuck", window.scrollY > titleHeight);
+  };
+
+  const updateOffset = () => {
+    // Both rects shift together while stuck, so this distance stays correct.
+    const offset = bar.getBoundingClientRect().top - header.getBoundingClientRect().top;
+    titleHeight = Math.max(0, Math.round(offset));
+    document.documentElement.style.setProperty("--header-title-height", `${titleHeight}px`);
+    document.documentElement.style.setProperty("--header-height", `${Math.round(header.offsetHeight)}px`);
+    updateStuck();
+  };
+
+  updateOffset();
+  window.addEventListener("scroll", updateStuck, { passive: true });
+  window.addEventListener("resize", updateOffset);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateOffset);
+  }
+}
+</script>  </body> </html>

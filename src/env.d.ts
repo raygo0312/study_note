@@ -2,7 +2,7 @@
 
 interface Window {
   MathJax?: {
-    typesetPromise?: () => Promise<void>;
+    typesetPromise?: (elements?: HTMLElement[]) => Promise<void>;
     [key: string]: unknown;
   };
 }

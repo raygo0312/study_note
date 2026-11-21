@@ -1,6 +1,6 @@
 const { parse } = require('./parser');
 const {
-  PROTECTED_MATH_ASTERISK, PROTECTED_MATH_CLOSE_BRACKET,
+  PROTECTED_MATH_ASTERISK, PROTECTED_MATH_AMPERSAND, PROTECTED_MATH_CLOSE_BRACKET,
   PROTECTED_MATH_OPEN_BRACKET, PROTECTED_MATH_SLASH, transformMath,
 } = require('./math');
 const { resolveTermHref } = require('./term-dictionary');
@@ -173,6 +173,11 @@ function render(ast, options = {}) {
         const className = node.info ? ` class="language-${escapeHtml(node.info)}"` : '';
         return `<pre><code${className}>${escapeHtml(node.value)}</code></pre>`;
       }
+      case 'typst-block': {
+        const source = options.typstImages?.get(node);
+        if (!source) throw new Error('Typst diagrams require the Astro build integration');
+        return `<img class="typst-diagram" src="${source}" alt="${escapeHtml(node.alt)}">`;
+      }
       case 'ordered-list':
         return renderList(node, 'ol', options);
       case 'unordered-list':
@@ -196,6 +201,7 @@ function restoreMath(html) {
   return html
     .replaceAll(PROTECTED_MATH_SLASH, '\\')
     .replaceAll(PROTECTED_MATH_ASTERISK, '*')
+    .replaceAll(PROTECTED_MATH_AMPERSAND, '&')
     .replaceAll(PROTECTED_MATH_OPEN_BRACKET, '[')
     .replaceAll(PROTECTED_MATH_CLOSE_BRACKET, ']');
 }

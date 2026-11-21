@@ -17,4 +17,8 @@ breadcrumbs:
 ## 補足
 
 - [代数系](./basic-category/algebraic-structures.html)
+- [モノイドの作用と線型表現](./basic-category/actions-representations.html)
+- [線型写像と双対空間](./basic-category/dual-spaces.html)
 - [位相空間](./basic-category/topological-spaces.html)
+- [基本群とホモロジー群](./basic-category/algebraic-topology.html)
+- [コホモロジー群](./basic-category/cohomology.html)

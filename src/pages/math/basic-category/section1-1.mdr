@@ -150,6 +150,9 @@ $ g compose f = j compose i compose h $
       :td[$Ring$] :td[単位元をもつ[環]] :td[[環準同型写像]]
     :::
     :::tr
+      :td[$CRing$] :td[[可換環]] :td[[環準同型写像]]
+    :::
+    :::tr
       :td[$Vect_k$] :td[[体]$k$上の[線型空間]] :td[$k$[線型写像]]
     :::
     :::tr

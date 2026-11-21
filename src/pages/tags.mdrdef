@@ -1,3 +1,5 @@
 @tag section(data-label)
+@tag a(href)
+@tag details(open)
 @tag input(type, placeholder)
 @tag iframe(data-src)

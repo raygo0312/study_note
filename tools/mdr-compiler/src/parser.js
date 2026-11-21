@@ -139,7 +139,7 @@ function parse(source) {
         throw new Error(`Unclosed code fence at ${fenceStart.line}:${fenceStart.column}`);
       }
       index += 1;
-      pushBlock({ type: 'code-block', info, value });
+      pushBlock(fenceStart.typst ? { type: 'typst-block', alt: info, value } : { type: 'code-block', info, value });
       continue;
     }
     if (current.type === TokenType.TagEnd) {

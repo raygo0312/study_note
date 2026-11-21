@@ -3,17 +3,20 @@ node_modules
 !/.astro/content.d.ts
 !/.astro/types.d.ts
 .mdr-generated
+/.build-check/
 live-reload.trigger
 tools/mdr-compiler/node_modules
 tools/mdr-vscode/dist
 tools/mdr-vscode/*.vsix
+/tools/typst-diagrams/.cache/
 
-# Local AI assistant instructions and workspace settings
-AGENTS.md
+# Local AI assistant workspace settings
 CLAUDE.md
 GEMINI.md
-.codex
-.codex/
+/.codex/*
+!/.codex/skills/
+/.codex/skills/*
+!/.codex/skills/study-note-content-review/
 .claude/
 .cursor/
 .aider*

@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="ja" data-section="math"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>学問の鎖｜補足：モノイドの作用と線型表現</title><link rel="icon" type="image/png" href="../../favicon/icon.png"><link rel="stylesheet" href="../../css/main.css"><script>
+        window.MathJax = {
+          loader: {
+            load: ["[tex]/physics", "[XyJax]/xypic.js", "[tex]/bussproofs"],
+            paths: { XyJax: "https://cdn.jsdelivr.net/gh/sonoisa/XyJax-v3@3.0.1/build/" }
+          },
+          startup: {
+            typeset: false,
+            pageReady: () => MathJax.startup.defaultPageReady().then(() => MathJax.typesetPromise())
+          },
+          tex: {
+            tags: "ams",
+            packages: {
+              "[+]": ["physics", "xypic", "bussproofs"]
+            },
+            macros: {
+              Ab: "\\mathbf{Ab}",
+              CAT: "\\mathbf{CAT}",
+              CRing: "\\mathbf{CRing}",
+              Grp: "\\mathbf{Grp}",
+              Hom: "\\operatorname{Hom}",
+              Mon: "\\mathbf{Mon}",
+              Ring: "\\mathbf{Ring}",
+              Set: "\\mathbf{Set}",
+              Top: "\\mathbf{Top}",
+              Vect: "\\mathbf{Vect}",
+              abs: ["\\left|#1\\right|", 1],
+              coloneq: [":="],
+              compose: ["\\circ"],
+              entail: ["\\vDash"],
+              ob: "\\mathrm{ob}",
+              prove: ["\\vdash"],
+              xor: ["\\veebar"]
+            }
+          },
+          chtml: {
+            scale: 1,
+            mtextInheritFont: true
+          }
+        };
+      </script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head> <body> <header> <div class="header-main"> <div class="header-title"> <img src="../../favicon/title.svg" alt="学問の鎖のロゴ" id="logo"> <h1>補足：モノイドの作用と線型表現</h1> </div> </div> <div class="header-sticky-bar"> <nav aria-label="パンくず">  <a href="../../index.html">ホーム</a> /  <a href="../../math.html">数学</a> /  <a href="../basic-category.html">ベーシック圏論</a> /  </nav>  <input type="checkbox" id="header-menu-toggle" class="header-menu-toggle"> <label for="header-menu-toggle" class="header-menu-btn" aria-label="メニューを開く"> <span></span><span></span><span></span> </label>  </div> <div class="header-tools" aria-label="ページツール"> <details name="page-tools"> <summary>目次</summary> <nav class="header-details-content" aria-label="目次"> <ul> <li> <a href="#モノイドを操作として見る" class="tocLink">モノイドを操作として見る</a>  </li><li> <a href="#集合への作用" class="tocLink">集合への作用</a> <ul><li> <a href="#各要素を写像に対応させる" class="tocLink">各要素を写像に対応させる</a>  </li><li> <a href="#右作用" class="tocLink">右作用</a>  </li><li> <a href="#軌道と安定化群" class="tocLink">軌道と安定化群</a>  </li></ul> </li><li> <a href="#線型空間への作用と表現" class="tocLink">線型空間への作用と表現</a> <ul><li> <a href="#表現の間の写像" class="tocLink">表現の間の写像</a>  </li></ul> </li> </ul> </nav> </details> <details name="page-tools"> <summary>定義される用語</summary> <nav class="header-details-content" aria-label="用語"> <a href="#define0" class="tocLink">左作用</a>  <a href="#define1" class="tocLink">忠実な作用</a>  <a href="#define2" class="tocLink">右作用</a>  <a href="#define3" class="tocLink">軌道</a>  <a href="#define4" class="tocLink">安定化群</a>  <a href="#define5" class="tocLink">線型表現</a>  <a href="#define6" class="tocLink">作用と両立する写像</a>  </nav> </details>  </div> <div class="reading-progress" aria-hidden="true"></div> </header> <main>  <h2 id="モノイドを操作として見る">モノイドを操作として見る</h2> <p><a href="./algebraic-structures.html#define0">モノイド</a>は，要素を二つ組み合わせる演算が結合法則を満たし，単位元をもつものである．要素を「操作」と見て，積\(g h\)を「先に\(h\)，次に\(g\)を行う操作」と考えると，モノイドを具体的な集合や線型空間の上で働かせることができる．</p> <p>例えば，整数に\(1\)を加える操作を繰り返すことを考える．\(m\)回の操作と\(n\)回の操作を続けると，合わせて\(m + n\)回の操作になる．このとき操作の回数は，加法を演算とする非負整数のモノイドで表せる．</p> <h2 id="集合への作用">集合への作用</h2> <section class="definition" data-label="モノイドの左作用"> <ul> <li>\(M\)：単位元\(1_M\)をもつモノイド</li> <li>\(S\)：集合</li> </ul> <p> 写像\(M \times S \rightarrow S\)による\((g, s)\)の像を\(g \cdot s\)と書く．任意の\(g, h \in M\)と\(s \in S\)について，次が成り立つとき，この写像を\(M\)の\(S\)への<dfn id="define0">左作用</dfn>という．</p> <p> \[1_M \cdot s = s\]</p> <p> \[(g h) \cdot s = g \cdot (h \cdot s)\]</p> </section> <p>左辺ではモノイドの積\(g h\)を作ってから一度作用させ，右辺では\(h\)，\(g\)の順に作用させる．両者が同じ結果になることを要求する．作用が指定された集合を左\(M\)集合という．</p> <section class="example" data-label="整数への平行移動"> <ul> <li>\(M =(\mathbb&#123;N&#125;_0, +, 0)\)：加法についての非負整数のモノイド</li> <li>\(S = \mathbb&#123;Z&#125;\)：整数の集合</li> </ul> <p> \(n \in M\)，\(s \in S\)に対し，\(n \cdot s = n + s\)と定める．\(0 \cdot s = s\)であり，\((m + n) \cdot s = m \cdot (n \cdot s)\)も成り立つので，これは左作用である．</p> </section> <h3 id="各要素を写像に対応させる">各要素を写像に対応させる</h3> <p>左作用があると，各\(g \in M\)は\(S\)から\(S\)への写像\(T_g\)を定める．</p> <p>\[T_g: S \rightarrow S, \quad T_g(s) = g \cdot s\]</p> <p>作用の条件は，写像の合成を使うと次のように書ける．</p> <p>\[T_&#123;1_M&#125; = 1_S, \quad T_&#123;g h&#125; = T_g \compose T_h\]</p> <p>逆に，この二つの条件を満たす写像の対応\(g \mapsto T_g\)から，\(g \cdot s = T_g(s)\)として左作用が定まる．二つの異なる元が同じ写像を定めてもよい．</p> <section class="definition" data-label="忠実な作用"> <p> 左作用が<dfn id="define1">忠実な作用</dfn>であるとは，\(T_g = T_h\)ならば\(g = h\)が成り立つことをいう．つまり，異なる操作は必ず集合のどこかで異なる結果を与える．</p> </section> <p>モノイドが<a href="./algebraic-structures.html#define1">群</a>\(G\)である場合，\(T_g \compose T_&#123;g^&#123;-1&#125;&#125; = 1_S\)なので，各\(T_g\)は全単射であり，逆写像は\(T_&#123;g^&#123;-1&#125;&#125;\)である．一般のモノイドでは逆元を仮定しないため，\(T_g\)が全単射とは限らない．</p> <h3 id="右作用">右作用</h3> <section class="definition" data-label="モノイドの右作用"> <ul> <li>\(M\)：モノイド</li> <li>\(S\)：集合</li> </ul> <p> 写像\(S \times M \rightarrow S\)の値を\(s \cdot g\)と書く．任意の\(s \in S\)，\(g, h \in M\)について，次を満たすとき，これを\(M\)の\(S\)への<dfn id="define2">右作用</dfn>という．</p> <p> \[s \cdot 1_M = s\]</p> <p> \[(s \cdot g) \cdot h = s \cdot (g h)\]</p> </section> <p>各\(g\)について\(R_g(s) = s \cdot g\)と置くと，\(R_&#123;g h&#125; = R_h \compose R_g\)である．右作用では積\(g h\)の順に操作するので，写像の合成では順序が反転する．右作用を備えた集合を右\(M\)集合という．</p> <h3 id="軌道と安定化群">軌道と安定化群</h3> <p>\(G\)を群，\(S\)を左\(G\)集合，\(s \in S\)とする．</p> <section class="definition" data-label="軌道と安定化群"> <p> \(G\)の元を\(s\)に作用させて得られる元の集合を，\(s\)の<dfn id="define3">軌道</dfn>という．</p> <p> \[\&#123;g \cdot s \mid g \in G\&#125;\]</p> <p> また，\(s\)を動かさない元全体\[\&#123;g \in G \mid g \cdot s = s\&#125;\]を\(s\)の<dfn id="define4">安定化群</dfn>という．これは\(G\)の部分群である．</p> </section> <p>軌道は\(s\)から操作によって到達できる範囲を表す．安定化群は\(s\)を固定する操作を集めたものである．</p> <h2 id="線型空間への作用と表現">線型空間への作用と表現</h2> <section class="definition" data-label="モノイドの線型表現"> <ul> <li>\(M\)：モノイド</li> <li>\(k\)：<a href="./algebraic-structures.html#define10">体</a></li> <li>\(V\)：\(k\)上の<a href="./algebraic-structures.html#define11">線型空間</a></li> </ul> <p> 各\(g \in M\)に<a href="./algebraic-structures.html#define12">線型写像</a>\(\rho(g): V \rightarrow V\)を対応させ，次を満たす組\((V, \rho)\)を\(M\)の\(k\)上の<dfn id="define5">線型表現</dfn>という．</p> <p> \[\rho(1_M) = 1_V\]</p> <p> \[\rho(g h) = \rho(g) \compose \rho(h) \quad (g, h \in M)\]</p> </section> <p>\(g \cdot v = \rho(g)(v)\)と書くと，線型表現は，各\(g\)の操作が線型写像であるような\(M\)の\(V\)への左作用である．\(V\)上の線型写像全体は合成と恒等写像でモノイドになるので，\(\rho\)はそこへの<a href="./algebraic-structures.html#define3">モノイド準同型写像</a>である．</p> <p>\(M\)が群\(G\)なら，各\(\rho(g)\)は逆写像\(\rho(g^&#123;-1&#125;)\)をもつ．したがって，群の線型表現では，各元は可逆な線型写像として表される．モノイドの線型表現では可逆である必要はない．</p> <section class="example" data-label="一つの線型写像を繰り返す"> <ul> <li>\(M =(\mathbb&#123;N&#125;_0, +, 0)\)</li> <li>\(V\)：\(k\)上の線型空間</li> <li>\(T: V \rightarrow V\)：線型写像</li> </ul> <p> \(\rho(0) = 1_V\)，\(n \ge 1\)に対して\(\rho(n) = T^n\)とする．ここで\(T^n\)は\(T\)を\(n\)回合成した写像である．\(T^&#123;m + n&#125; = T^m \compose T^n\)なので，\((V, \rho)\)は\(M\)の線型表現である．\(T\)は可逆でなくてもよい．</p> </section> <h3 id="表現の間の写像">表現の間の写像</h3> <section class="definition" data-label="作用と両立する写像"> <ul> <li>\(S\)：左\(M\)集合</li> <li>\(T\)：左\(M\)集合</li> </ul> <p> 写像\(f: S \rightarrow T\)が任意の\(g \in M\)，\(s \in S\)について\(f(g \cdot s) = g \cdot f(s)\)を満たすとき，\(f\)を<dfn id="define6">作用と両立する写像</dfn>という．</p> </section> <p>二つの線型表現の間でも同様に，線型写像\(f: V \rightarrow W\)が\(f \compose \rho(g) = \sigma(g) \compose f\)をすべての\(g \in M\)について満たすとき，作用と両立する．この条件は，先に作用してから\(f\)で写す場合と，先に\(f\)で写してから作用する場合の結果が一致することを表す．</p>  </main> <footer>Copyright © raygo All Rights Reserved since 2016.</footer>       <script type="module">const updateProgress = () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+  document.documentElement.style.setProperty("--reading-progress", String(Math.min(1, Math.max(0, ratio))));
+};
+
+updateProgress();
+window.addEventListener("scroll", updateProgress, { passive: true });
+window.addEventListener("resize", updateProgress);
+</script> <script type="module">// The mobile header sticks with a negative top offset so that the title block
+// scrolls out of view and only the breadcrumb bar stays pinned. The offset is
+// the title's height, which varies with the title text, so it is measured here.
+// The "is-stuck" class marks the state where the bar has reached the top edge,
+// which is what turns the header background translucent.
+// --header-height feeds --scroll-offset, so anchor targets land below the
+// pinned header instead of underneath it.
+const header = document.querySelector("header");
+const bar = document.querySelector(".header-sticky-bar");
+
+if (header && bar) {
+  let titleHeight = 0;
+
+  const updateStuck = () => {
+    header.classList.toggle("is-stuck", window.scrollY > titleHeight);
+  };
+
+  const updateOffset = () => {
+    // Both rects shift together while stuck, so this distance stays correct.
+    const offset = bar.getBoundingClientRect().top - header.getBoundingClientRect().top;
+    titleHeight = Math.max(0, Math.round(offset));
+    document.documentElement.style.setProperty("--header-title-height", `${titleHeight}px`);
+    document.documentElement.style.setProperty("--header-height", `${Math.round(header.offsetHeight)}px`);
+    updateStuck();
+  };
+
+  updateOffset();
+  window.addEventListener("scroll", updateStuck, { passive: true });
+  window.addEventListener("resize", updateOffset);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateOffset);
+  }
+}
+</script>  </body> </html>

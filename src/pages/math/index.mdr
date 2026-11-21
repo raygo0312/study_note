@@ -7,6 +7,11 @@ breadcrumbs:
 scripts:
   - ../../scripts/pages/math/index.ts
 ---
+
+:::a.chuko-math-card ./math/school.html
+  :span.chuko-math-card-title[中学生・高校生向けのページ]
+:::
+
 数学について学んだ内容を，分野ごとに整理している．
 
 :::details

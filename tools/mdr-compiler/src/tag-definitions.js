@@ -1,11 +1,17 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { matchCodeFence, splitSourceLines } = require('./source-syntax');
+const { matchCodeFence, matchTypstFence, splitSourceLines } = require('./source-syntax');
 
 function scanDirectives(source) {
   const directives = [];
   let inFence = false;
+  let typst = null;
   splitSourceLines(source).forEach(({ text }, index) => {
+    if (typst) {
+      if (matchTypstFence(text, typst.indent)) typst = null;
+      return;
+    }
+    if (!inFence && (typst = matchTypstFence(text))) return;
     const fence = matchCodeFence(text, inFence);
     if (fence) {
       inFence = !inFence;

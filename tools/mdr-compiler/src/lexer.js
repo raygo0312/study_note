@@ -17,7 +17,7 @@ const TokenType = Object.freeze({
 });
 
 const { parseBlockTagStart, parseDescriptor } = require('./tag-syntax');
-const { matchCodeFence, splitSourceLines } = require('./source-syntax');
+const { matchCodeFence, matchTypstFence, splitSourceLines } = require('./source-syntax');
 
 function token(type, value, start, end, line, column, metadata = {}) {
   return { type, value, start, end, line, column, ...metadata };
@@ -160,13 +160,28 @@ function lex(source) {
   const tokens = [];
   const lines = splitSourceLines(source);
   let inFence = false;
+  let typst = null;
 
   lines.forEach(({ text: lineText, newline, offset }, lineIndex) => {
     const line = lineIndex + 1;
     let content = lineText;
     let column = 1;
 
-    const fence = matchCodeFence(content, inFence);
+    const openingTypst = !inFence && !typst ? matchTypstFence(content) : null;
+    const closingTypst = typst && matchTypstFence(content, typst.indent);
+    if (openingTypst) {
+      typst = openingTypst;
+      tokens.push(token(TokenType.CodeFenceStart, typst.alt, offset, offset + lineText.length,
+        line, column, { typst: true }));
+    } else if (closingTypst) {
+      tokens.push(token(TokenType.CodeFenceEnd, '', offset, offset + lineText.length, line, column));
+      typst = null;
+    } else if (typst) {
+      const prefix = `${typst.indent}  `;
+      const value = lineText.startsWith(prefix) ? lineText.slice(prefix.length) : lineText;
+      tokens.push(token(TokenType.CodeText, value, offset, offset + lineText.length, line, column));
+    }
+    const fence = !openingTypst && !closingTypst && !typst ? matchCodeFence(content, inFence) : null;
     if (fence) {
       tokens.push(token(inFence ? TokenType.CodeFenceEnd : TokenType.CodeFenceStart,
         fence.info, offset, offset + lineText.length, line, column));
@@ -176,7 +191,7 @@ function lex(source) {
         line, column));
     }
 
-    if (fence || inFence) {
+    if (fence || inFence || openingTypst || closingTypst || typst) {
       // Fence contents are emitted above without inline interpretation.
     } else {
       const heading = /^([ \t]*)(#{1,6})(?:[ \t]+)(.*)$/.exec(content);

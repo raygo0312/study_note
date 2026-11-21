@@ -1,0 +1,56 @@
+---
+layout: ../../../layouts/BaseLayout.astro
+title: 補足：線型写像と双対空間
+breadcrumbs:
+  - href: /index.html
+    label: ホーム
+  - href: /math.html
+    label: 数学
+  - href: /math/basic-category.html
+    label: ベーシック圏論
+---
+
+## 線型写像を集めた線型空間
+
+- $k$：[体]
+- $V$：$k$上の[線型空間]
+- $W$：$k$上の線型空間
+
+$V$から$W$への[線型写像]全体を$Hom(V,W)$と書く．線型写像$f,g$と$c in k$に対して，和とスカラー倍を，各$v in V$について次のように定める．
+
+$ (f+g)(v)=f(v)+g(v), quad (c f)(v)=c f(v) $
+
+この和とスカラー倍も線型写像なので，$Hom(V,W)$自身が$k$上の線型空間になる．零元はすべての$v$を$W$の零ベクトルへ送る写像である．
+
+## 線型汎関数と双対空間
+
+体$k$は自分自身の上の線型空間でもある．$V$から$k$への線型写像は，ベクトルを一つのスカラーに対応させる．
+
+:::section.definition 線型汎関数と双対空間
+  $V -> k$の線型写像を*線型汎関数*という．線型汎関数全体の線型空間を$V$の*双対空間*といい，$V^* = Hom(V,k)$と書く．
+:::
+
+:::section.example 座標を取り出す
+  $V=bb(R)^2$のとき，$p(x,y)=x$と定めると$p:V -> bb(R)$は線型汎関数である．また，$q(x,y)=y$も線型汎関数であり，任意の実数$a,b$について$a p+b q$は$(x,y) mapsto a x+b y$を与える．
+:::
+
+有限次元空間では，基底を一つ選ぶと，対応する座標を取り出す線型汎関数が双対空間の基底になる．双対空間の元はベクトルそのものではなく，ベクトルを入力に取る線型写像である．
+
+## 合成で定まる双対写像
+
+:::section.definition 双対写像
+  - $f:V -> W$：線型写像
+  - $lambda:W -> k$：線型汎関数
+
+  合成$lambda compose f:V -> k$も線型汎関数である．$lambda$を$lambda compose f$に写す線型写像$f^*:W^* -> V^*$を$f$の*双対写像*という．
+
+  $ f^*(lambda)=lambda compose f $
+:::
+
+まず$f$で$V$から$W$に移し，次に$lambda$でスカラーを得る．そのため，元の$f$と双対写像$f^*$は逆向きになる．双対写像は逆写像を意味せず，$f$が可逆でなくても定まる．
+
+:::section.example 座標への合成
+  $f:bb(R)^2 -> bb(R)$を$f(x,y)=x+y$とする．$lambda:bb(R) -> bb(R)$を$lambda(t)=2t$とすると，$f^*(lambda)(x,y)=2(x+y)$である．
+:::
+
+$f:U -> V$，$g:V -> W$について，$(g compose f)^*=f^* compose g^*$であり，恒等写像の双対写像は恒等写像である．

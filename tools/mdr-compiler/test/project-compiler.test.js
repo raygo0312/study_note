@@ -7,10 +7,10 @@ const { compileProject, findMdrFiles, pageOutputPath } = require('../src/project
 
 test('maps page files to Astro-style routes', () => {
   assert.equal(pageOutputPath('index.mdr'), 'index.html');
-  assert.equal(pageOutputPath('about.mdr'), path.join('about', 'index.html'));
-  assert.equal(pageOutputPath(path.join('blog', 'index.mdr')), path.join('blog', 'index.html'));
+  assert.equal(pageOutputPath('about.mdr'), 'about/index.html');
+  assert.equal(pageOutputPath(path.join('blog', 'index.mdr')), 'blog/index.html');
   assert.equal(pageOutputPath(path.join('blog', 'first-post.mdr')),
-    path.join('blog', 'first-post', 'index.html'));
+    'blog/first-post/index.html');
 });
 
 test('compiles src/pages and copies public assets', () => {
@@ -35,11 +35,11 @@ test('compiles src/pages and copies public assets', () => {
 
   const result = compileProject(project);
   assert.deepEqual(result.files, [
-    path.join('about', 'index.html'),
-    path.join('blog', 'first-post', 'index.html'),
+    'about/index.html',
+    'blog/first-post/index.html',
     'index.html',
   ]);
-  assert.deepEqual(result.assets, ['images/logo.svg', 'robots.txt']);
+  assert.deepEqual(result.assets, [path.join('images', 'logo.svg'), 'robots.txt']);
   assert.equal(fs.readFileSync(path.join(project, 'dist', 'index.html'), 'utf8'),
     '<h1>Home</h1>\n<p><dfn id="define0">用語</dfn>の定義。</p>\n');
   assert.equal(fs.readFileSync(path.join(project, 'dist', 'about', 'index.html'), 'utf8'),

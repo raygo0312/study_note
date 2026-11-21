@@ -1,6 +1,6 @@
 const { parse } = require('./parser');
 const { formatDescriptor, parseBlockTagStart } = require('./tag-syntax');
-const { matchCodeFence } = require('./source-syntax');
+const { matchCodeFence, matchTypstFence } = require('./source-syntax');
 
 function formatInline(nodes) {
   return nodes.map((node) => {
@@ -53,6 +53,8 @@ function formatBlock(node) {
       return formatInline(node.children).trim().replace(/\n[ \t]+/g, '\n');
     case 'code-block':
       return `\`\`\`${node.info}\n${node.value}\n\`\`\``;
+    case 'typst-block':
+      return `:::.typst${node.alt ? ` (${node.alt})` : ''}\n${node.value.replace(/^(?!$)/gm, '  ')}\n:::`;
     case 'ordered-list':
       return formatList(node, '+');
     case 'unordered-list':
@@ -85,7 +87,13 @@ function dedentTags(value) {
   const ranges = [];
   const stack = [];
   let inFence = false;
+  let typst = null;
   lines.forEach((line, index) => {
+    if (typst) {
+      if (matchTypstFence(line, typst.indent)) typst = null;
+      return;
+    }
+    if (!inFence && (typst = matchTypstFence(line))) return;
     const fence = matchCodeFence(line, inFence);
     if (fence) {
       inFence = !inFence;
