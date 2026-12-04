@@ -10,6 +10,8 @@ breadcrumbs:
 
 中学校・高等学校で学ぶ数学を，必要なところからたどる．小学校段階の内容も，理解に必要なときは前提として扱う．
 
-## 三角関数
+## 角度と周期
 
 - [三角関数とは？](./school/trigonometric-ratios.html)
+- [円の動きから三角関数のグラフを描く](./school/trigonometric-graphs.html)
+- [円弧の長さで角度を測る](./school/radians.html)
