@@ -1,0 +1,17 @@
+#tangent-explorer .tan-reference { stroke: #60756f; stroke-width: 1.5; stroke-dasharray: 4 4; }
+#tangent-explorer .tan-ruler-line { stroke: #283e38; stroke-width: 2; }
+#tangent-explorer .tan-curve { stroke: #006a52; stroke-width: 2.5; }
+#tangent-explorer .tan-selected { stroke: #846035; stroke-width: 1.1; stroke-dasharray: 2 3; }
+#tangent-explorer .tan-undefined { stroke: #7b2e12; stroke-width: 2.4; stroke-dasharray: 4 4; }
+#tangent-explorer .tan-hit { fill: none; stroke: #ab4609; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+#tangent-explorer .tan-overflow { stroke: #ab4609; stroke-width: 2.5; }
+#tangent-explorer :is(button, input):focus-visible { outline: 2px solid #185449; outline-offset: 2px; }
+@media (max-width: 650px) {
+  #tangent-explorer figure:first-child svg { max-height: 184px; }
+}
+#tangent-explorer .trig-graph-value { min-height: 2.9em; }
+#tan-result span { display: block; font-size: .9em; }
+@media (max-width: 650px) {
+  #tangent-explorer .trig-angle-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #tangent-explorer .trig-angle-presets button { padding-inline: .2rem; }
+}
