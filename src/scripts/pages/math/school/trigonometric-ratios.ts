@@ -104,10 +104,10 @@ const similarityTarget = document.getElementById("similarity-figure");
 if (similarityTarget) {
   const figure = createFigure("左の小さな見本の形を読み取り、右側で底辺、二本の直線、交点の順に三角形を作図するアニメーション。");
   similarityTarget.classList.add("construction-figure");
-  const playIcon = document.createElement("span");
+  const playIcon = document.createElement("button");
+  playIcon.type = "button";
   playIcon.className = "construction-playback-icon";
-  playIcon.textContent = "▶";
-  playIcon.setAttribute("aria-hidden", "true");
+  playIcon.setAttribute("aria-label", "作図を再生");
   const steps = document.createElement("ol");
   steps.className = "construction-steps";
   const stepItems = [
@@ -290,9 +290,64 @@ const createTool = (target: HTMLElement, options: { min: number; max: number; in
       figure.append(svg("circle", { cx: String(point.x), cy: String(center.y), r: "5", class: "geometry-cos-point" }));
       figure.append(svg("circle", { cx: String(center.x), cy: String(point.y), r: "5", class: "geometry-sin-point" }));
       figure.append(svg("circle", { cx: String(point.x), cy: String(point.y), r: "5", class: "geometry-point" }));
-      figure.append(text("1", center.x + radius + 13, center.y - 8, "geometry-label"));
-      figure.append(text("cos θ", (center.x + point.x) / 2, 246, "geometry-label geometry-cos-label"));
-      figure.append(text("sin θ", 370, (center.y + point.y) / 2, "geometry-label geometry-sin-label"));
+      figure.append(text("x", 442, center.y + 5), text("y", center.x + 11, 26));
+      const xSide = format(cosine) === "0" || cosine > 0 ? 1 : -1;
+      const ySide = format(sine) === "0" || sine > 0 ? 1 : -1;
+      const occupied: Array<{ left: number; right: number; top: number; bottom: number }> = [
+        { left: 431, right: 453, top: center.y - 11, bottom: center.y + 10 },
+        { left: center.x, right: center.x + 22, top: 10, bottom: 30 },
+      ];
+      const placeLabel = (name: string, value: string, anchor: Point, direction: Point, className: string) => {
+        const label = text("", 0, 0, `geometry-label geometry-coordinate-label ${className}`);
+        const nameLine = svg("tspan", { x: "0" });
+        const valueLine = svg("tspan", { x: "0", dy: "19" });
+        nameLine.textContent = name;
+        valueLine.textContent = value.replace("-", "−");
+        label.append(nameLine, valueLine);
+        figure.append(label);
+        const box = label.getBBox();
+        const overlaps = (a: typeof occupied[number], b: typeof occupied[number]) =>
+          a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        let best: { x: number; y: number; score: number; rect: typeof occupied[number] } | undefined;
+        // Search around the projected point, on the side away from the radius.
+        // The box must stay off both axes, the circumference, and the other label.
+        for (let dx = -144; dx <= 144; dx += 6) {
+          for (let dy = -100; dy <= 100; dy += 5) {
+            const midX = anchor.x + dx, midY = anchor.y + dy;
+            const left = midX - box.width / 2, right = midX + box.width / 2;
+            const top = midY - box.height / 2, bottom = midY + box.height / 2;
+            const rect = { left, right, top, bottom };
+            if (left < 8 || right > 472 || top < 8 || bottom > 252) continue;
+            if (left < center.x + 8 && right > center.x - 8) continue;
+            if (top < center.y + 8 && bottom > center.y - 8) continue;
+            if ((direction.x && dx * direction.x <= 0) || (direction.y && dy * direction.y <= 0)) continue;
+            if (occupied.some(other => overlaps(rect, {
+              left: other.left - 4, right: other.right + 4, top: other.top - 4, bottom: other.bottom + 4,
+            }))) continue;
+            const near = Math.hypot(Math.max(left-center.x, center.x-right, 0), Math.max(top-center.y, center.y-bottom, 0));
+            const far = Math.hypot(Math.max(Math.abs(left-center.x), Math.abs(right-center.x)), Math.max(Math.abs(top-center.y), Math.abs(bottom-center.y)));
+            if (near <= radius + 3 && far >= radius - 3) continue;
+            const distance = Math.hypot(Math.max(left-anchor.x, anchor.x-right, 0), Math.max(top-anchor.y, anchor.y-bottom, 0));
+            const score = distance + 0.18 * Math.hypot(dx, dy);
+            if (!best || score < best.score) {
+              best = { x: left - box.x, y: top - box.y, score, rect };
+            }
+          }
+        }
+        if (!best) { label.remove(); return; }
+        label.setAttribute("transform", `translate(${best.x} ${best.y})`);
+        const nearest = {
+          x: Math.max(best.rect.left, Math.min(anchor.x, best.rect.right)),
+          y: Math.max(best.rect.top, Math.min(anchor.y, best.rect.bottom)),
+        };
+        if (magnitude(subtract(nearest, anchor)) > 16) {
+          figure.insertBefore(segment(pointOn(anchor, nearest, 6), pointOn(nearest, anchor, 4),
+            `geometry-coordinate-leader ${className}`), label);
+        }
+        occupied.push(best.rect);
+      };
+      placeLabel("cos θ", format(cosine), { x: point.x, y: center.y }, { x: 0, y: ySide }, "geometry-cos-label");
+      placeLabel("sin θ", format(sine), { x: center.x, y: point.y }, { x: -xSide, y: 0 }, "geometry-sin-label");
       return;
     }
 
