@@ -12,7 +12,7 @@
   min-height: 44px;
   accent-color: #006a52;
 }
-.rect-presets { display: flex; flex-wrap: wrap; gap: .35rem; }
+.rect-presets { margin-top: .375rem; display: flex; flex-wrap: wrap; gap: .35rem; }
 #rectangle-area-explorer .rect-presets button {
   background: #fff;
   color: #174d41;
