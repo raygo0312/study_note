@@ -1,0 +1,75 @@
+#similarity-figure { margin-block: 1.25rem; }
+#similarity-figure .trig-play {
+  display: block;
+  position: relative;
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  padding: 0;
+  border: 1px solid #b9ceca;
+  border-radius: .65rem;
+  background: #fff;
+  box-shadow: none;
+  overflow: hidden;
+  transform: none;
+  filter: none;
+}
+.trig-play video { display: block; width: 100%; height: auto; background: #fff; }
+.trig-play-icon {
+  position: absolute;
+  inset: .5rem auto auto .5rem;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #25444b;
+  border-radius: .45rem;
+  font: 20px/1 system-ui, sans-serif;
+}
+.trig-play-status:empty { display: none; }
+.trig-tool.trig-ggb {
+  box-sizing: border-box;
+  max-width: 38rem;
+  margin: 1.1rem auto;
+  padding: .75rem;
+  border: 1px solid #b9ceca;
+  border-radius: .65rem;
+  background: #f4f9f7;
+  color: #172421;
+  display: block;
+}
+.trig-ggb [hidden] { display: none !important; }
+.trig-ggb label { display: block; margin: 0 0 .35rem; }
+.trig-ggb label output { display: inline-block; margin-left: .35rem; font-weight: 700; }
+.trig-tool.trig-ggb input[type=range] {
+  display: block; width: 100%; min-height: 44px; margin: 0;
+  accent-color: #006a52;
+}
+.trig-angle-presets, .trig-angle-values { display: flex; gap: .4rem; flex-wrap: wrap; margin-block: .45rem; }
+.trig-ggb .trig-angle-values span {
+  background: white; border: 1px solid #b9ceca; padding: .3rem .45rem; border-radius: .35rem;
+}
+.trig-ggb .trig-angle-values output { margin-left: .2em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.trig-tool.trig-ggb button {
+  color: #174d41; background: white; border: 1px solid #779d93;
+  border-radius: .4rem; min-width: 44px; min-height: 44px; padding-inline: .45rem;
+  margin: 0; font: inherit; box-shadow: none;
+}
+.trig-tool.trig-ggb button[aria-pressed=true] { color: white; background: #00604d; }
+.trig-ggb :is(input,button):focus-visible { outline: 2px solid #185449; outline-offset: 2px; }
+.trig-ggb-stage {
+  position: relative; width: min(100%, 26rem); margin: .65rem auto 0;
+  aspect-ratio: 4 / 3; background: white; border-radius: .4rem; overflow: hidden;
+}
+.trig-ggb-stage.is-circle { aspect-ratio: 1; }
+.trig-ggb-mount, .trig-ggb-placeholder, .trig-ggb-labels { position: absolute; inset: 0; }
+.trig-ggb-placeholder { display: grid; align-content: center; justify-items: center; text-align: center; padding: .75rem; }
+.trig-ggb-labels { pointer-events: none; }
+.trig-ggb-labels span {
+  position: absolute; transform: translate(-50%, -50%);
+  font: 600 15px/1.1 system-ui, sans-serif; white-space: nowrap;
+  border-radius: .15rem; padding: .12rem .2rem; background: #fff;
+}
+.trig-ggb-labels .trig-cos-text { color: #07594a; }
+.trig-ggb-labels .trig-sin-text { color: #842e4f; }
+.trig-tool.trig-ggb .trig-ggb-credit { text-align: right; font-size: .78rem; margin: .35rem 0 0; }

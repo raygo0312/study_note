@@ -35,11 +35,38 @@ scripts:
 
 :div.geometry-figure#similarity-figure[]
 
+底辺を見本と同じ長さにし，両端から対応する角の向きに直線を引く．二つの直線が交わるところが，残りの一つの頂点になる．
+
 ## 角度が決まると辺の比が決まる
 
 ここでは簡単のため，直角三角形を考える．直角と一つの鋭角が決まれば，残りの角も決まる．つまり，鋭角$theta$が同じ直角三角形どうしは相似であり，対応する辺の比は同じである．
 
-:div.geometry-figure#ratio-figure[]
+:::.typst (角θを持つ直角三角形．底辺b，高さh，斜辺r．)
+  #canvas({
+    let a = (0, 0)
+    let phi = 33deg
+    let r = 5.5
+    let p = (r * calc.cos(phi), r * calc.sin(phi))
+    let b = (p.at(0), 0)
+    let q = 0.24
+    let ink = rgb("#233c49")
+    let bottom = rgb("#176258")
+    let height = rgb("#873e56")
+    let edge = rgb("#56558a")
+    line(a, b, p, close: true, fill: rgb("#f0f7f5"), stroke: none)
+    line(a, b, stroke: 1.5pt + bottom)
+    line(b, p, stroke: 1.5pt + height)
+    line(a, p, stroke: 1.5pt + edge)
+    line((b.at(0) - q, 0), (b.at(0) - q, q), (b.at(0), q), stroke: 0.8pt + ink)
+    arc(a, anchor: "origin", start: 0deg, stop: phi, radius: 0.66, stroke: 1pt + ink)
+    content((1.32 * calc.cos(phi / 2), 1.32 * calc.sin(phi / 2)), $theta$)
+    content((b.at(0) / 2, -0.38), text(fill: bottom, $b$))
+    content((b.at(0) + 0.38, p.at(1) / 2), text(fill: height, $h$))
+    content((p.at(0) / 2 - 0.2, p.at(1) / 2 + 0.38), text(fill: edge, $r$))
+  })
+:::
+
+図の$b$は底辺，$h$は高さ，$r$は斜辺を表す．
 
 角$theta$に対して，斜辺を基準にした高さの比を$sin theta$，斜辺を基準にした底辺の比を$cos theta$，底辺を基準にした高さの比を$tan theta$と書く．
 
@@ -61,7 +88,36 @@ $ sin theta &= frac(高さ, 斜辺) \ cos theta &= frac(底辺, 斜辺) \ tan th
 
 $30$度，$45$度，$60$度は三角定規に現れる角である．左の二等辺直角三角形では，斜辺を$1$にそろえると二つの直角辺はどちらも$sqrt(2)/2$になる．右の三角形では，短い辺を$1$とすると，ほかの二辺は$sqrt(3)$と$2$になる．これらの比は図形から導ける．証明は別に扱う．
 
-:div.geometry-figure#set-square-figure[]
+:::.typst (左は45度の三角定規，斜辺1，残りの辺はどちらも√2/2．右は30度と60度の三角定規，辺は1，√3，2．)
+  #canvas({
+    let ink = rgb("#233c49")
+    let edge = rgb("#176258")
+    let fill = rgb("#f0f7f5")
+    let gap = 4.75
+    let triangle(o, length, phi, a-label, b-label, c-label, t-label, u-label) = {
+      let w = length * calc.cos(phi)
+      let h = length * calc.sin(phi)
+      let a = (o, 0)
+      let b = (o + w, 0)
+      let c = (o + w, h)
+      let q = 0.20
+      line(a, b, c, close: true, fill: fill, stroke: 1.4pt + edge)
+      line((b.at(0) - q, 0), (b.at(0) - q, q), (b.at(0), q), stroke: 0.8pt + ink)
+      arc(a, anchor: "origin", start: 0deg, stop: phi, radius: 0.43, stroke: 0.8pt + ink)
+      content((o + 1.02 * calc.cos(phi / 2), 1.02 * calc.sin(phi / 2)), t-label)
+      if u-label != none {
+        arc(c, anchor: "origin", start: 180deg + phi, stop: 270deg, radius: 0.37, stroke: 0.8pt + ink)
+        let mid = (180deg + phi + 270deg) / 2
+        content((c.at(0) + 0.74 * calc.cos(mid), c.at(1) + 0.74 * calc.sin(mid)), u-label)
+      }
+      content((o + w / 2, -0.39), a-label)
+      content((o + w + 0.43, h / 2), b-label)
+      content((o + w / 2 - 0.2, h / 2 + 0.34), c-label)
+    }
+    triangle(0, 3.6, 45deg, $sqrt(2)/2$, $sqrt(2)/2$, $1$, $45 degree$, none)
+    triangle(gap, 3.8, 30deg, $sqrt(3)$, $1$, $2$, $30 degree$, $60 degree$)
+  })
+:::
 
 $theta = 45^circ$なら，$sin theta$と$cos theta$はどちらも$sqrt(2)/2$であり，$tan theta$は$1$である．$30$度と$60$度では，同じ三角形をどちらの角から見るかで，$sin theta$と$cos theta$が入れ替わる．
 
