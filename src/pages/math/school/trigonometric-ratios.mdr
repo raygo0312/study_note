@@ -86,14 +86,15 @@ $ sin theta &= frac(高さ, 斜辺) \ cos theta &= frac(底辺, 斜辺) \ tan th
 
 ## 三角定規から辺の比が分かる
 
-$30$度，$45$度，$60$度は三角定規に現れる角である．左の二等辺直角三角形では，斜辺を$1$にそろえると二つの直角辺はどちらも$sqrt(2)/2$になる．右の三角形では，短い辺を$1$とすると，ほかの二辺は$sqrt(3)$と$2$になる．これらの比は図形から導ける．証明は別に扱う．
+$30$度，$45$度，$60$度は三角定規に現れる角である．左の二等辺直角三角形では，斜辺を$1$にそろえると二つの直角辺はどちらも$sqrt(2)/2$になる．右の三角形では，短い辺を$1$とすると，ほかの二辺は$sqrt(3)$と$2$になる．図は左右を同じ縮尺で描いているので，右の斜辺は左の斜辺の$2$倍である．これらの比は図形から導ける．証明は別に扱う．
 
-:::.typst (左は45度の三角定規，斜辺1，残りの辺はどちらも√2/2．右は30度と60度の三角定規，辺は1，√3，2．)
+:::.typst (左は45度の三角定規，斜辺1，残りの辺はどちらも√2/2．右は30度と60度の三角定規，辺は1，√3，2．同じ縮尺で，右の斜辺は左の2倍．)
   #canvas({
     let ink = rgb("#233c49")
     let edge = rgb("#176258")
     let fill = rgb("#f0f7f5")
-    let gap = 4.75
+    let unit = 3
+    let right-origin = unit * calc.cos(45deg) + 1.75
     let triangle(o, length, phi, a-label, b-label, c-label, t-label, u-label) = {
       let w = length * calc.cos(phi)
       let h = length * calc.sin(phi)
@@ -114,8 +115,8 @@ $30$度，$45$度，$60$度は三角定規に現れる角である．左の二�
       content((o + w + 0.43, h / 2), b-label)
       content((o + w / 2 - 0.2, h / 2 + 0.34), c-label)
     }
-    triangle(0, 3.6, 45deg, $sqrt(2)/2$, $sqrt(2)/2$, $1$, $45 degree$, none)
-    triangle(gap, 3.8, 30deg, $sqrt(3)$, $1$, $2$, $30 degree$, $60 degree$)
+    triangle(0, unit, 45deg, $sqrt(2)/2$, $sqrt(2)/2$, $1$, $45 degree$, none)
+    triangle(right-origin, 2 * unit, 30deg, $sqrt(3)$, $1$, $2$, $30 degree$, $60 degree$)
   })
 :::
 
