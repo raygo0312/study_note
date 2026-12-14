@@ -7,6 +7,7 @@
 
 - `dialogue/characters.md`：`.me` と `.you` の性格，関係，行動の表現
 - `dialogue/writing.md`：会話の役割，句読点，本文との分担
+- `school-math.md`：中高数学の教材設計，図の作り方と確認
 
 ## 運用
 

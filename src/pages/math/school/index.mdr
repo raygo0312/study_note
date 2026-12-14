@@ -10,6 +10,15 @@ breadcrumbs:
 
 中学校・高等学校で学ぶ数学を，必要なところからたどる．小学校段階の内容も，理解に必要なときは前提として扱う．
 
-## 三角関数
+## 角度と周期
 
 - [三角関数とは？](./school/trigonometric-ratios.html)
+- [円の動きから三角関数のグラフを描く](./school/trigonometric-graphs.html)
+- [円弧の長さで角度を測る](./school/radians.html)
+- [向きと傾きから正接のグラフを描く](./school/tangent-graphs.html)
+
+## 式と関数
+
+- [同じ長さのひもで，いちばん広い長方形をつくる](./school/rectangle-area.html)
+- [ほしい面積をつくれる横の長さを探す](./school/rectangle-area-target.html)
+- [放物線は何回交わる？ 二次方程式の解の公式と判別式](./school/quadratic-roots.html)

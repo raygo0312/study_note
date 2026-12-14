@@ -1,0 +1,41 @@
+:is(#trig-graph-explorer, .school-math-explorer) {
+  color: #172421;
+  background: #f4f9f7;
+  border: 1px solid #b3ccc4;
+  border-radius: .65rem;
+  padding: 1rem;
+  margin-block: 1.25rem;
+}
+.trig-graph-controls { display: grid; gap: .65rem; }
+.trig-graph-controls fieldset { min-width: 0; padding: .2rem .65rem .45rem; margin: 0; border: 1px solid #a8c3bb; }
+.trig-graph-controls fieldset label { display: inline-flex; align-items: center; gap: .18rem; min-height: 44px; margin-inline-end: .7rem; white-space: nowrap; }
+.trig-angle { display: grid; grid-template-columns: auto 1fr; gap: .15rem .6rem; }
+.trig-angle output { font-variant-numeric: tabular-nums; }
+.trig-angle input { grid-column: 1 / -1; width: min(100%, 28rem); min-height: 44px; }
+.trig-angle-presets { display: flex; flex-wrap: wrap; gap: .35rem; }
+.trig-angle-presets button {
+  background: #fff; color: #174d41; border: 1px solid #779d93; border-radius: .4rem;
+  min-height: 44px; min-width: 44px; padding-inline: .55rem; font: inherit; cursor: pointer;
+}
+.trig-graph-pair { display: grid; grid-template-columns: 1fr 1.35fr; align-items: start; gap: .75rem; margin-top: .9rem; }
+:is(#trig-graph-explorer, .school-math-explorer) figure { margin: 0; min-width: 0; }
+:is(#trig-graph-explorer, .school-math-explorer) figcaption { text-align: center; font-weight: 650; }
+:is(#trig-graph-explorer, .school-math-explorer) svg { display: block; width: 100%; height: auto; max-height: 250px; background: #fff; border-radius: .4rem; }
+:is(#trig-graph-explorer, .school-math-explorer) svg text { fill: #172421; font: 15px system-ui, sans-serif; }
+:is(#trig-graph-explorer, .school-math-explorer) svg path, :is(#trig-graph-explorer, .school-math-explorer) svg line, .tg-circle { fill: none; vector-effect: non-scaling-stroke; }
+.tg-axis { stroke: #4e6761; stroke-width: 1.2; }
+.tg-grid { stroke: #bfd1cd; stroke-width: 1; }
+.tg-circle, .tg-radius { stroke: #556d65; stroke-width: 1.5; }
+.tg-guide, .tg-preview { stroke: #5a746b; stroke-dasharray: 4 4; stroke-width: 1.5; }
+.tg-coordinate { stroke: #006a52; stroke-width: 3; }
+.tg-dot { fill: #006a52; stroke: #fff; stroke-width: 1.5; }
+:is(#trig-graph-explorer, .school-math-explorer) .trig-graph-value { color: inherit; margin: .65rem 0 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 650px) {
+  .trig-graph-pair { grid-template-columns: minmax(0, 1fr); }
+  :is(#trig-graph-explorer, .school-math-explorer) { padding: .65rem; }
+}
+
+.trig-graph-pair.radians-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 650px) {
+  #trig-graph-explorer figure:first-child svg { max-height: 178px; }
+}
